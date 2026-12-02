@@ -7,7 +7,7 @@ const studies = Object.values(import.meta.glob<{ default: CaseStudy }>('./case-s
 const text = JSON.stringify({ projects, studies })
 
 test('order and featured flags', () => {
-  expect(projects.map((p) => p.id)).toEqual(['coverage-keeper', 'watchtower', 'travel-agntcy', 'talk-to-robot', 'bayt-qareeb', 'stockroom', 'personal-tracker', 'sim2real'])
+  expect(projects.map((p) => p.id)).toEqual(['coverage-keeper', 'watchtower', 'travel-agntcy', 'talk-to-robot', 'theracheck', 'bayt-qareeb', 'stockroom', 'personal-tracker', 'sim2real'])
   expect(projects.filter((p) => p.featured).map((p) => p.id)).toEqual(['coverage-keeper', 'watchtower', 'travel-agntcy', 'talk-to-robot'])
 })
 test('award wording is exact', () => {

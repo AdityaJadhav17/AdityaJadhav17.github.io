@@ -33,9 +33,11 @@ for (const width of [390, 768, 1440]) {
 // out of the featured rows) from measured 7143 and 11190 at the time.
 // Then: taller contact inputs and message box (7183 at 1440), and grid cards
 // lost their posters below md (10433 at 390), so the phone cap came down.
+// Raised for the ninth project (TheraCheck, a fifth grid card and a third grid
+// row at 1440) from measured 7843 and 10888.
 for (const [width, height, max] of [
-  [1440, 900, 7250],
-  [390, 844, 10600],
+  [1440, 900, 7950],
+  [390, 844, 11000],
 ] as const) {
   test(`page stays under ${max}px tall at ${width}px with details closed`, async ({ page }, testInfo) => {
     test.skip(testInfo.project.name !== 'chromium', 'Chromium only')
@@ -278,7 +280,7 @@ test('experience dates sit beside their content at 1440px', async ({ page }, tes
   ])
 })
 
-// On a phone all eight project cards share one treatment; featured cards keep
+// On a phone all nine project cards share one treatment; featured cards keep
 // their bare layout only from md up.
 test.describe('work cards on a phone', () => {
   test.use({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true })
@@ -292,7 +294,7 @@ test.describe('work cards on a phone', () => {
         return [s.borderTopWidth, s.borderTopColor, s.backgroundColor, s.borderRadius].join(' | ')
       }),
     )
-    expect(styles).toHaveLength(8)
+    expect(styles).toHaveLength(9)
     expect(new Set(styles).size, styles.join(', ')).toBe(1)
     expect(styles[0]).not.toMatch(/^0px/)
   })
