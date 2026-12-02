@@ -36,6 +36,12 @@ const study: CaseStudy = {
     'Neon Postgres',
     'Next.js',
   ],
+  sources: [
+    {
+      label: 'AJMC, Provider Directory Inaccuracy and Timely Access for Mental Health Care, February 2023',
+      url: 'https://www.ajmc.com/view/provider-directory-inaccuracy-and-timely-access-for-mental-health-care',
+    },
+  ],
   ogImage: {
     src: '/og/theracheck.png',
     alt: 'Dark card with an AJ monogram, the title "TheraCheck." and the line "Live, ranking 300 Cigna listings in six cities". Below it: Aditya Jadhav and adityajadhav.dev.',
