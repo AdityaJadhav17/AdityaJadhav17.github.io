@@ -180,6 +180,41 @@ export const projects: Project[] = [
     context: 'UC San Diego team project (CSE 190)',
   },
   {
+    id: 'theracheck',
+    slug: 'theracheck',
+    title: 'TheraCheck',
+    summary: "Re-orders an insurer's therapist directory so the offices most likely to answer and take new patients come first.",
+    // Counts from the live /api/listings for Cigna in each of the six cities, read 2026-12-01: 50 each.
+    outcome: 'Ranks 300 Cigna therapist listings across six California cities, with the evidence for each',
+    metric: '300',
+    problem:
+      'Insurer directories list therapists who moved, retired, left the plan or stopped taking new patients, so people looking for care call down the list and reach dead numbers. A 2023 study of California regulator data found about 1 in 3 mental health listings wrong in 2018.',
+    // Roles from waleedA13/TheraCheck merged pull requests, by author. Owner, 2026-12-01: the
+    // commit history is the source of truth, plus UI planning with Tracy (the issue briefs in #41 and #53).
+    contribution:
+      "Built in a team of three at SanD Hacks Fall 2026. I built the API routes, the Gemini verifier that reads each listing's evidence, both ElevenLabs voice agents, the Twilio call path with its safety checks, and the CI pipeline, and planned the UI with Tracy Ma. Waleed Alghaithi built the Bright Data collectors and the licence matching; Tracy built the search, results and listing pages.",
+    stack: ['Next.js', 'TypeScript', 'Neon Postgres', 'Gemini API', 'Bright Data', 'ElevenLabs', 'Twilio', 'Playwright'],
+    result:
+      'Live with 300 Cigna listings, 50 in each of six cities, each with a one-line reason and links to its sources. Most still read Unclear because many therapists publish nothing about insurance or openings, and the calls in the demo go to teammates, not offices.',
+    links: {
+      github: 'https://github.com/waleedA13/TheraCheck',
+      live: 'https://theracheck.vercel.app',
+    },
+    // Capture of the live home page, 1440 x 900 at 2x, taken 2026-12-01. Therapist names and
+    // office numbers are blurred in the capture: the poster shows the product, not the people.
+    image: {
+      src: '/theracheck-1100.webp',
+      srcSet:
+        '/theracheck-480.webp 480w, /theracheck-640.webp 640w, /theracheck-960.webp 960w, /theracheck-1100.webp 1100w',
+      width: 1100,
+      height: 688,
+      alt: "TheraCheck's home page: the headline Find a therapist who will actually pick up, a search for Cigna in Fresno, the line 14 of 50 Cigna listings in Fresno look reachable, and three listings marked Likely available with names blurred",
+      tone: 'light',
+    },
+    featured: false,
+    context: 'Team of 3: with Waleed Alghaithi and Tracy Ma',
+  },
+  {
     id: 'bayt-qareeb',
     slug: 'bayt-qareeb',
     title: 'Bayt Qareeb',
