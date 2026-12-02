@@ -21,7 +21,9 @@ export function jsonLdScript(data: unknown): string {
 // role kept reading as current). Generated at build time from content now.
 export type HeadPage = { project: Project; study: CaseStudy }
 
-const pageUrl = (slug: string) => ORIGIN.slice(0, -1) + pagePath(slug)
+const sameAs = [...site.social.map((s) => s.url), ...site.sameAs]
+
+const pageUrl =(slug: string) => ORIGIN.slice(0, -1) + pagePath(slug)
 
 function projectGraph({ project, study }: HeadPage) {
   const url = pageUrl(study.slug)
@@ -48,11 +50,12 @@ function projectGraph({ project, study }: HeadPage) {
       datePublished: study.published,
       dateModified: study.updated ?? study.published,
       keywords: study.keywords.join(', '),
+      ...(study.sources && { citation: study.sources.map((s) => ({ '@type': 'CreativeWork', name: s.label, url: s.url })) }),
       ...(project.links.github && { codeRepository: project.links.github }),
       ...(project.award && { award: project.award }),
     },
     // Minimal stubs so the @id references above resolve within this page's graph.
-    { '@type': 'Person', '@id': ORIGIN + '#person', name: site.name, url: ORIGIN },
+    { '@type': 'Person', '@id': ORIGIN + '#person', name: site.name, url: ORIGIN, sameAs },
     { '@type': 'WebSite', '@id': ORIGIN + '#website', url: ORIGIN, name: site.name },
   ]
 }
@@ -71,7 +74,7 @@ export function buildHead({ current, published = [] }: { current?: HeadPage; pub
     // Same base title as the <title> tag, plus any current role.
     jobTitle: ['Software Engineer', ...currentRoles.map((r) => r.split(' @ ')[0])],
     knowsAbout: site.capabilities,
-    sameAs: site.social.map((s) => s.url),
+    sameAs,
     // schema.org allows alumniOf for a current student; affiliation stays too.
     alumniOf: { '@type': 'CollegeOrUniversity', name: site.education.institution },
     affiliation: { '@type': 'CollegeOrUniversity', name: site.education.institution },

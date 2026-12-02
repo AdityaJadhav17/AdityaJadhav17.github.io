@@ -259,7 +259,24 @@ export function ProjectPage({
             ))}
           </div>
 
-          <p className="mt-14 text-sm text-muted-foreground md:mt-20">
+          {study.sources && (
+            <div className="mt-14 md:mt-20">
+              <p id="sources" className="label">
+                Sources
+              </p>
+              <ol aria-labelledby="sources" className="mt-3 list-decimal space-y-2 pl-5 text-sm text-muted-foreground marker:text-muted-foreground">
+                {study.sources.map((s) => (
+                  <li key={s.url}>
+                    <a href={s.url} target="_blank" rel="noopener noreferrer" className={linkClass}>
+                      {s.label}
+                    </a>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          )}
+
+          <p className={cn('text-sm text-muted-foreground', study.sources ? 'mt-8' : 'mt-14 md:mt-20')}>
             Published <time dateTime={study.published}>{longDate(study.published)}</time>
             {study.updated && (
               <>

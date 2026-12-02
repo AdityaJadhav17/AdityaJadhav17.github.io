@@ -13,6 +13,7 @@ export type CaseStudy = {
   published: string // 'YYYY-MM-DD', when this page went live
   updated?: string // 'YYYY-MM-DD', set when the page's content changes
   keywords: string[]
+  sources?: { label: string; url: string }[] // cited pages, shown as a numbered list after the last section
   ogImage: { src: string; alt: string } // '/og/<slug>.png', 1200 x 630
   sections: { heading: string; body: Block[] }[]
 }

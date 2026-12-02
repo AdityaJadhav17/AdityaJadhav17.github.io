@@ -34,6 +34,20 @@ const study: CaseStudy = {
     'LLM evaluation',
     'Next.js',
   ],
+  sources: [
+    {
+      label: 'KFF, Medicaid Enrollment and Unwinding Tracker',
+      url: 'https://www.kff.org/medicaid/issue-brief/medicaid-enrollment-and-unwinding-tracker/',
+    },
+    {
+      label: 'KFF, How Did Medicaid Renewal Outcomes Change During the Unwinding?',
+      url: 'https://www.kff.org/policy-watch/how-did-medicaid-renewal-outcomes-change-during-the-unwinding/',
+    },
+    {
+      label: 'KFF Health News, Medicaid work requirements, 12 June 2026',
+      url: 'https://kffhealthnews.org/medicaid/medicaid-work-requirements-final-rules-exemptions-trump-cms/',
+    },
+  ],
   ogImage: {
     src: '/og/coverage-keeper.png',
     alt: 'Dark card with an AJ monogram, the title "Coverage Keeper." and the line "Winner, AI in Healthcare track, Solix AI Hackathon 2026". Below it: Aditya Jadhav and adityajadhav.dev.',
