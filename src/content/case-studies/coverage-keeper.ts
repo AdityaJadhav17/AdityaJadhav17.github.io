@@ -20,7 +20,7 @@ const study: CaseStudy = {
   ],
   dateCreated: '2026-10',
   published: '2026-11-11',
-  updated: '2026-11-13',
+  updated: '2026-12-01',
   keywords: [
     'Coverage Keeper',
     'Medicaid letter',

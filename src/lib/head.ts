@@ -23,7 +23,7 @@ export type HeadPage = { project: Project; study: CaseStudy }
 
 const sameAs = [...site.social.map((s) => s.url), ...site.sameAs]
 
-const pageUrl =(slug: string) => ORIGIN.slice(0, -1) + pagePath(slug)
+const pageUrl = (slug: string) => ORIGIN.slice(0, -1) + pagePath(slug)
 
 function projectGraph({ project, study }: HeadPage) {
   const url = pageUrl(study.slug)
