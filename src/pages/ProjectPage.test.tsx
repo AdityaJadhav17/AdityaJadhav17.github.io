@@ -107,3 +107,20 @@ test('links to every other published project', () => {
   expect(hrefs).not.toContain(`/projects/${props.project.slug}/`)
   expect(hrefs.length).toBeGreaterThanOrEqual(7)
 })
+
+test('sources render as an ordered list of external links, and only when set', () => {
+  const { unmount } = render(<ProjectPage {...props} />)
+  expect(screen.queryByText('Sources')).toBeNull()
+  unmount()
+  const sources = [
+    { label: 'First source', url: 'https://example.com/one' },
+    { label: 'Second source', url: 'https://example.com/two' },
+  ]
+  render(<ProjectPage {...props} study={{ ...fixtureStudy, sources }} />)
+  const list = screen.getByRole('list', { name: 'Sources' })
+  expect(list.tagName).toBe('OL')
+  const links = within(list).getAllByRole('link')
+  expect(links.map((a) => a.getAttribute('href'))).toEqual(sources.map((s) => s.url))
+  for (const a of links) expect(a).toHaveAttribute('rel', 'noopener noreferrer')
+  expect(screen.getAllByRole('heading', { level: 2 })).toHaveLength(fixtureStudy.sections.length)
+})

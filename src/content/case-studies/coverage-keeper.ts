@@ -20,7 +20,7 @@ const study: CaseStudy = {
   ],
   dateCreated: '2026-10',
   published: '2026-11-11',
-  updated: '2026-11-13',
+  updated: '2026-12-01',
   keywords: [
     'Coverage Keeper',
     'Medicaid letter',
@@ -33,6 +33,20 @@ const study: CaseStudy = {
     'prompt injection',
     'LLM evaluation',
     'Next.js',
+  ],
+  sources: [
+    {
+      label: 'KFF, Medicaid Enrollment and Unwinding Tracker',
+      url: 'https://www.kff.org/medicaid/issue-brief/medicaid-enrollment-and-unwinding-tracker/',
+    },
+    {
+      label: 'KFF, How Did Medicaid Renewal Outcomes Change During the Unwinding?',
+      url: 'https://www.kff.org/policy-watch/how-did-medicaid-renewal-outcomes-change-during-the-unwinding/',
+    },
+    {
+      label: 'KFF Health News, Medicaid work requirements, 12 June 2026',
+      url: 'https://kffhealthnews.org/medicaid/medicaid-work-requirements-final-rules-exemptions-trump-cms/',
+    },
   ],
   ogImage: {
     src: '/og/coverage-keeper.png',

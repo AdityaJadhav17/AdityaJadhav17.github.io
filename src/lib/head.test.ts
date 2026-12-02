@@ -123,3 +123,17 @@ test('a project page carries its published and modified dates', () => {
   expect(projectNode(buildHead({ current: later })).dateModified).toBe('2026-07-04')
   expect(buildHead({ current: later })).toContain('<meta property="article:modified_time" content="2026-07-04" />')
 })
+
+test('a project page lists the same profile links as the homepage Person', () => {
+  const home = ldGraph(buildHead()).find((n: { '@type': string }) => n['@type'] === 'Person')
+  const stub = ld(buildHead({ current: page }))['@graph'].find((n: { '@type': string }) => n['@type'] === 'Person')
+  expect(stub.sameAs).toEqual(home.sameAs)
+  expect(stub.sameAs).toEqual(expect.arrayContaining(['https://github.com/AdityaJadhav17', 'https://www.linkedin.com/in/adityajadhav17/']))
+})
+test('citation appears only when the study has sources', () => {
+  expect(projectNode(buildHead({ current: page }))).not.toHaveProperty('citation')
+  const sourced = { ...page, study: { ...fixtureStudy, sources: [{ label: 'Source A', url: 'https://example.com/a' }] } }
+  expect(projectNode(buildHead({ current: sourced })).citation).toEqual([
+    { '@type': 'CreativeWork', name: 'Source A', url: 'https://example.com/a' },
+  ])
+})
