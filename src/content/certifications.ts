@@ -1,5 +1,6 @@
-// Certifications, newest first. Owner decision: only AWS credentials are
-// listed; the IBM SkillsBuild badges were dropped. Do not re-add them.
+// Certifications, newest first. Owner decision: only proctored certifications
+// are listed (AWS, GitHub); the IBM SkillsBuild badges were dropped. Do not
+// re-add them.
 
 export type Certification = {
   id: string
@@ -12,6 +13,15 @@ export type Certification = {
 }
 
 export const certifications: Certification[] = [
+  {
+    id: 'github-foundations',
+    title: 'GitHub Foundations',
+    // Microsoft issues GitHub's certifications; passed 7 November 2026, credential ID A1305017D3723A75.
+    issuer: 'Microsoft',
+    year: '2026',
+    badge: '/badges/github-foundations.webp',
+    verify: 'https://learn.microsoft.com/en-us/users/adityajadhav-7551/credentials/a1305017d3723a75',
+  },
   {
     id: 'aws-cloud-practitioner',
     title: 'AWS Certified Cloud Practitioner',
