@@ -99,7 +99,7 @@ export const site: Site = {
     { label: 'GitHub', url: 'https://github.com/AdityaJadhav17' },
     { label: 'LinkedIn', url: 'https://www.linkedin.com/in/adityajadhav17/' },
   ],
-  sameAs: ['https://devpost.com/a6jadhav'],
+  sameAs: ['https://www.kaggle.com/adityajadhav2622', 'https://www.credly.com/users/aditya-jadhav.57d69647', 'https://devpost.com/a6jadhav'],
   resumePath: '/Aditya_Jadhav_Resume.pdf',
   education: {
     degree: 'B.S. Computer Science',
