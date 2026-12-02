@@ -40,7 +40,8 @@ test('title, Person and WebSite nodes carry the discoverability fields', () => {
   const profile = graph.find((n: { '@type': string }) => n['@type'] === 'ProfilePage')
   expect(profile.mainEntity).toEqual({ '@id': person['@id'] })
   expect(person.hasCredential.map((c: { name: string }) => c.name)).toEqual(certifications.map((c) => c.title))
-  expect(person.hasCredential[0].url).toMatch(/^https:\/\/www\.credly\.com\//)
+  // Each credential links to its issuer's public verify page (Credly for AWS, Microsoft Learn for GitHub).
+  for (const c of person.hasCredential) expect(c.url).toMatch(/^https:\/\/(www\.credly\.com|learn\.microsoft\.com)\//)
 })
 
 test('JSON-LD cannot be broken out of its script tag', () => {
