@@ -57,7 +57,7 @@ export const experience: Experience[] = [
   },
   {
     organization: 'NutrifitWorld',
-    role: 'Web Development Intern',
+    role: 'Software Engineering Intern',
     id: 'nutrifitworld',
     group: 'work',
     start: 'Jun 2025',
