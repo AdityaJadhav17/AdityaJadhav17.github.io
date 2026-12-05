@@ -218,11 +218,11 @@ export const projects: Project[] = [
     id: 'bayt-qareeb',
     slug: 'bayt-qareeb',
     title: 'Bayt Qareeb',
-    summary: 'A map-first housing and roommate finder for Muslim college students, open only to verified .edu students.',
+    summary: 'A housing and roommate map for college students, open only to verified .edu students.',
     outcome: 'Won a $200 prize at the MTC x Replit x Manara West Buildathon',
     metric: '$200',
     problem:
-      'Students moving to a new campus find housing through scattered group chats, and Muslim students also need details generic listing sites leave out, such as brothers-only or sisters-only houses and a halal kitchen.',
+      'Students moving to a new campus find housing through scattered group chats, and many also need details generic listing sites leave out, such as brothers-only or sisters-only houses and a halal kitchen.',
     // Roles from the repo's merged pull requests and commits (see waleedA13/Bayt-Qareeb#30):
     // Aditya #20, #24, #27 and the AI search; Waleed the initial MVP, map UI and CI.
     // Abas's landing design reached the team outside git, so that part is Aditya's account.

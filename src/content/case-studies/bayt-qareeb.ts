@@ -10,7 +10,7 @@ const study: CaseStudy = {
   slug: 'bayt-qareeb',
   title: 'Bayt Qareeb: Student Housing and Roommate Map',
   description:
-    'A map-first housing and roommate finder for Muslim college students, open only to .edu students. Won a $200 prize at the MTC x Replit x Manara West Buildathon.',
+    'A housing and roommate map for college students, open only to verified .edu students. Won a $200 prize at the MTC x Replit x Manara West Buildathon.',
   facts: {
     result: 'Live, with 80 demo listings near seven California campuses',
     role: 'Database, .edu sign-in, posting rooms, AI search',
@@ -23,14 +23,13 @@ const study: CaseStudy = {
   ],
   dateCreated: '2026-11',
   published: '2026-11-12',
-  updated: '2026-11-13',
+  updated: '2026-12-04',
   keywords: [
     'Bayt Qareeb',
     'Manara West',
     'MTC x Replit x Manara West Buildathon',
     'student housing',
     'roommate finder',
-    'Muslim students',
     '.edu verification',
     'Clerk',
     'Supabase Postgres',
@@ -48,7 +47,7 @@ const study: CaseStudy = {
       heading: 'The problem',
       body: [
         {
-          p: 'Students moving to a new campus, transfer students most of all, look for housing in a city they do not know, often with strangers, through scattered group chats. Muslim students also need details that generic listing sites leave out: whether a house is brothers-only or sisters-only, whether the kitchen is halal, whether the roommates keep a similar routine.',
+          p: 'Students moving to a new campus, transfer students most of all, look for housing in a city they do not know, often with strangers, through scattered group chats. Many also need details that generic listing sites leave out: whether a house is brothers-only or sisters-only, whether the kitchen is halal, whether the roommates keep a similar routine.',
         },
         {
           p: 'Bayt Qareeb puts those details on a map around seven California campuses: UCLA, USC, UC Riverside, UC San Diego, UC Irvine, UC Davis and Stanford. Only students who sign in with a verified .edu email can see the listings.',
