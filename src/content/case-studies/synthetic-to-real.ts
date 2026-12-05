@@ -9,6 +9,8 @@
 // "Solo entry" is Aditya's own account (2026-11-12); all ten commits are his.
 // The notes at the end of train.py come from the organizers' starter kit, so
 // they are not quoted as his findings. No source records a "22%" figure.
+// 4 Dec 2026: the owner dates the project Mar to Apr 2025; the repository
+// was created later, in Aug 2025, so dateCreated follows his account.
 import type { CaseStudy } from '../case-study'
 
 const study: CaseStudy = {
@@ -25,9 +27,9 @@ const study: CaseStudy = {
     "Scored mAP@50 0.9175 on real photos (private leaderboard) with a detector trained on 431 synthetic images only.",
     "Lost 7.6 points of mAP@50 between synthetic validation (0.9935) and real photos, the gap the challenge measures.",
   ],
-  dateCreated: '2025-08',
+  dateCreated: '2025-03',
   published: '2026-11-13',
-  updated: '2026-11-13',
+  updated: '2026-12-04',
   keywords: [
     'Synthetic to Real Object Detection Challenge',
     'sim-to-real',
