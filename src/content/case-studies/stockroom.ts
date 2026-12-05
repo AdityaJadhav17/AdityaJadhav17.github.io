@@ -6,6 +6,8 @@
 // (six jobs, integration on two OSes). The audit trail and role checks are in
 // Models/Records.cs, Data/AppDbContext.cs, Services/*.cs and Program.cs. Never
 // publish the demo account emails or passwords.
+// 4 Dec 2026: the owner dates the project Sep to Nov 2026, earlier than the
+// first commit (3 Oct), so the page gives months, not commit dates.
 import type { CaseStudy } from '../case-study'
 
 const study: CaseStudy = {
@@ -21,11 +23,11 @@ const study: CaseStudy = {
   highlights: [
     "Backed by 178 integration tests and 11 browser tests across seven CI jobs.",
     "Approvals and stock issues are single conditional UPDATE statements, so two managers cannot both approve a request and stock cannot oversell.",
-    "Built solo in under six weeks: purchase approvals, stock issues and a history of who changed what, when and why.",
+    "Built solo from September to November 2026: purchase approvals, stock issues and a history of who changed what, when and why.",
   ],
-  dateCreated: '2026-10',
+  dateCreated: '2026-09',
   published: '2026-11-12',
-  updated: '2026-11-13',
+  updated: '2026-12-04',
   keywords: [
     'Stockroom',
     'audit trail',
@@ -61,7 +63,7 @@ const study: CaseStudy = {
       heading: 'What I built',
       body: [
         {
-          p: 'I built Stockroom on my own between 3 October and 10 November 2026, in 50 commits.',
+          p: 'I built Stockroom on my own from September to November 2026, in 50 commits.',
         },
         {
           p: 'It is one ASP.NET Core Razor Pages application in C#, with Entity Framework Core over SQLite and ASP.NET Core Identity for member and manager accounts. I worked in milestones, each with a written decision record: sign-in and the schema, the purchase workflow, stock issues and history, a demo dataset with a reset command, a security audit and its fixes, interface work for phones and dark mode, and release documentation.',

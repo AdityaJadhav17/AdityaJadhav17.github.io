@@ -12,6 +12,10 @@
 // tense rather than claiming finished work. Keep them verbatim. Note that the
 // SQL and REST lines track the job posting; he flagged some of that as work
 // still ahead of him, so do not restate them in the past tense anywhere.
+// 4 Dec 2026: he approved adding the two penetration-testing lines first,
+// in his resume wording (PR #64's PDF). Of the 17 plugin findings none was
+// fixed as of Oct 2026, so never say they were. He chose to keep the four
+// scope lines below them unchanged.
 
 export type Experience = {
   // Anchor suffix: the entry renders as #experience-<id> (hero stats link to it).
@@ -36,6 +40,8 @@ export const experience: Experience[] = [
     start: 'Dec 2025',
     end: 'Present',
     highlights: [
+      'Ran an authorized penetration test of an internal LLM web app with Burp Suite and Nmap, mapped to the OWASP Top 10 and MITRE ATT&CK, and reported 6 configuration and access control findings with remediation steps; 3 are now fixed',
+      "Probed an AI assistant's Microsoft 365 email plugin in a local harness under authorized scope and sent its engineering owners 17 findings, mapped to MITRE ATLAS, with remediation recommendations under responsible disclosure",
       "Support enterprise IT security and data-focused initiatives within UC San Diego's ITS organization",
       'Develop and maintain Python-based scripts and SQL queries to analyze and validate enterprise security data across legacy and modern systems',
       'Contribute to the design, testing, and documentation of REST-based application components for information security projects',
