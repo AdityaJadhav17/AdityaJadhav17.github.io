@@ -35,9 +35,10 @@ for (const width of [390, 768, 1440]) {
 // lost their posters below md (10433 at 390), so the phone cap came down.
 // Raised for the ninth project (TheraCheck, a fifth grid card and a third grid
 // row at 1440) from measured 7843 and 10888.
+// Raised for the two UC San Diego pen-test lines from measured 7971 and 11140.
 for (const [width, height, max] of [
-  [1440, 900, 7950],
-  [390, 844, 11000],
+  [1440, 900, 8100],
+  [390, 844, 11300],
 ] as const) {
   test(`page stays under ${max}px tall at ${width}px with details closed`, async ({ page }, testInfo) => {
     test.skip(testInfo.project.name !== 'chromium', 'Chromium only')
