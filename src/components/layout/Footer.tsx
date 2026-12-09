@@ -1,4 +1,4 @@
-import { ArrowUp, Download } from 'lucide-react'
+import { ArrowUp, FileText } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { currentRoles, site } from '@/content/site'
 
@@ -33,8 +33,8 @@ export function Footer() {
               genuine last chance rather than an echo. */}
           <div className="flex flex-wrap items-center gap-4">
             <Button asChild variant="outline" size="lg">
-              <a href={site.resumePath} download>
-                <Download aria-hidden="true" className="icon-nudge transition-transform duration-200 group-hover/button:translate-y-0.5" />
+              <a href={site.resumePage}>
+                <FileText aria-hidden="true" />
                 Résumé
               </a>
             </Button>

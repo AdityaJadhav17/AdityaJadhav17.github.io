@@ -290,7 +290,7 @@ export function ProjectPage({
         <Reveal className="mt-20 border-t border-border pt-12 md:mt-32 md:pt-16">
           <Reveal.Item className="flex flex-wrap gap-3">
             <Button asChild size="lg" className="h-11 px-4">
-              <a href={site.resumePath}>
+              <a href={site.resumePage}>
                 <FileText aria-hidden="true" />
                 View résumé
               </a>

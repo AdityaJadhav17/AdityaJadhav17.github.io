@@ -5,6 +5,12 @@
   Referrer-Policy: strict-origin-when-cross-origin
   X-Frame-Options: DENY
 
+# The résumé page (/resume/) shows the PDF in an iframe, so only this file may
+# be framed, and only by this site.
+/Aditya_Jadhav_Resume.pdf
+  ! X-Frame-Options
+  X-Frame-Options: SAMEORIGIN
+
 # Vite puts a content hash in every file name here, so a changed file gets a
 # new URL and these can be cached for a year.
 /assets/*

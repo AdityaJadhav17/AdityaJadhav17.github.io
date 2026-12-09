@@ -41,6 +41,8 @@ for (const p of ssr.pages) {
   // No portrait preload on a project page: only the font preload applies.
   writePage(resolve(`dist${p.path}index.html`), ssr.render(p.path), preload + ssr.buildHead({ current: { project: p.project, study: p.study }, published }))
 }
+// The résumé page: noindex (it repeats the homepage and the PDF), so it stays out of the sitemap.
+writePage(resolve(`dist${ssr.site.resumePage}index.html`), ssr.render(ssr.site.resumePage), preload + ssr.resumeHead())
 // The 404 page is static and JS-free, so it gets the same hashed font by file name.
 const notFound = resolve('dist/404.html')
 writeFileSync(notFound, readFileSync(notFound, 'utf8').replace('{{archivo}}', archivo))
@@ -113,4 +115,4 @@ ${projects.filter((p) => p.award).map((p) => `- ${p.title}: ${p.award}`).join('\
 if (/\u2014|Lumulus/.test(llms)) throw new Error('prerender: llms.txt contains an em dash or "Lumulus"')
 writeFileSync(resolve('dist/llms.txt'), llms)
 rmSync('dist-ssr', { recursive: true, force: true })
-console.log(`prerender: dist/index.html, ${pages.length} project page(s), 404.html, sitemap.xml, .well-known/security.txt, llms.txt written`)
+console.log(`prerender: dist/index.html, ${pages.length} project page(s), resume/, 404.html, sitemap.xml, .well-known/security.txt, llms.txt written`)

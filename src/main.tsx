@@ -4,6 +4,7 @@ import App from './App'
 import './index.css'
 import { openHashTarget } from './lib/hash'
 import { loadStudy, pageFor, publishedSlugs, slugFromPath } from './lib/pages'
+import { site } from './content/site'
 
 const root = document.getElementById('root')!
 // A project page loads its case study and component lazily, so the homepage never ships them.
@@ -14,6 +15,9 @@ async function mount() {
   if (slug && publishedSlugs.includes(slug)) {
     const [study, { ProjectPage }] = await Promise.all([loadStudy(slug), import('./pages/ProjectPage')])
     page = <ProjectPage {...pageFor(study)} />
+  } else if (location.pathname.replace(/\/?$/, '/') === site.resumePage) {
+    const { ResumePage } = await import('./pages/ResumePage')
+    page = <ResumePage />
   }
   const app = <StrictMode>{page}</StrictMode>
   // Production HTML is prerendered (scripts/prerender.mjs). In dev the root
