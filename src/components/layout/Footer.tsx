@@ -15,7 +15,8 @@ function backToTop() {
   home.focus({ preventScroll: true })
 }
 
-export function Footer() {
+// The résumé page hides the Résumé button, which would only reload that page.
+export function Footer({ showResume = true }: { showResume?: boolean }) {
   return (
     <footer className="border-t border-border">
       <div className="container-site py-10">
@@ -32,12 +33,14 @@ export function Footer() {
               action here that is NOT duplicated in Contact, which makes it a
               genuine last chance rather than an echo. */}
           <div className="flex flex-wrap items-center gap-4">
-            <Button asChild variant="outline" size="lg">
-              <a href={site.resumePage}>
-                <FileText aria-hidden="true" />
-                Résumé
-              </a>
-            </Button>
+            {showResume && (
+              <Button asChild variant="outline" size="lg">
+                <a href={site.resumePage}>
+                  <FileText aria-hidden="true" />
+                  Résumé
+                </a>
+              </Button>
+            )}
           </div>
         </div>
 

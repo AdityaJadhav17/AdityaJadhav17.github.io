@@ -55,7 +55,7 @@ export function ResumePage() {
           className="mt-10 hidden h-[calc(100dvh-12rem)] min-h-[40rem] w-full rounded-xl bg-card ring-1 ring-border md:block"
         />
       </main>
-      <Footer />
+      <Footer showResume={false} />
     </>
   )
 }
