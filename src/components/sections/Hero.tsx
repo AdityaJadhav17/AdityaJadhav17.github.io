@@ -1,5 +1,5 @@
 import type { CSSProperties, MouseEvent } from 'react'
-import { Download, ExternalLink } from 'lucide-react'
+import { ExternalLink, FileText } from 'lucide-react'
 import { FaGithub, FaLinkedin } from 'react-icons/fa'
 import { HeroPortrait } from '@/components/sections/HeroPortrait'
 import { Button } from '@/components/ui/button'
@@ -9,7 +9,7 @@ import { currentRoles, site } from '@/content/site'
 // lucide-react ships no brand/logo marks (Github/Linkedin/Youtube all
 // resolve undefined), so official brand glyphs come from react-icons,
 // already a dependency (Footer.tsx, Contact.tsx). Lucide stays the icon set
-// for every non-brand UI icon (Download, above). ExternalLink is kept as the
+// for every non-brand UI icon (FileText, above). ExternalLink is kept as the
 // fallback glyph for a social label this map doesn't recognize, so an
 // unexpected future entry in site.social still renders sensibly.
 const SOCIAL_ICONS: Record<string, typeof FaGithub> = {
@@ -88,12 +88,9 @@ export function Hero() {
           Phone: résumé full width, the two profiles side by side below it. */}
       <div className="relative z-10 grid grid-cols-2 gap-3 sm:flex sm:flex-wrap sm:items-center lg:col-span-2 lg:col-start-1 lg:row-start-4 lg:mt-6">
         <Button asChild size="lg" className="col-span-2 h-11">
-          <a href={site.resumePath} download>
-            {/* The arrow leans toward what the button does. Brand marks below
-                are deliberately left still: a company's logo should not
-                wiggle. */}
-            <Download aria-hidden="true" className="icon-nudge transition-transform duration-200 group-hover/button:translate-y-0.5" />
-            Download résumé
+          <a href={site.resumePage}>
+            <FileText aria-hidden="true" />
+            View résumé
           </a>
         </Button>
 

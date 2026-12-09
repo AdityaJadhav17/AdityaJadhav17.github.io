@@ -131,6 +131,24 @@ export function buildHead({ current, published = [] }: { current?: HeadPage; pub
   ].join('\n    ')
 }
 
+// Noindex: the page only frames the PDF, which the homepage links and describes.
+export function resumeHead(): string {
+  const title = `Résumé | ${site.name}`
+  const url = ORIGIN.slice(0, -1) + site.resumePage
+  return [
+    `<title>${esc(title)}</title>`,
+    `<meta name="description" content="${esc(`${site.name}'s résumé, to read in the browser or download as a PDF.`)}" />`,
+    `<meta name="robots" content="noindex, follow" />`,
+    `<link rel="canonical" href="${url}" />`,
+    `<meta property="og:type" content="website" />`,
+    `<meta property="og:title" content="${esc(title)}" />`,
+    `<meta property="og:url" content="${url}" />`,
+    `<meta property="og:image" content="${ORIGIN}og-image.png" />`,
+    `<meta property="og:image:alt" content="${esc(OG_ALT)}" />`,
+    `<meta name="twitter:card" content="summary_large_image" />`,
+  ].join('\n    ')
+}
+
 function projectHead(page: HeadPage): string {
   const { study } = page
   const title = `${study.title} | ${site.name}`

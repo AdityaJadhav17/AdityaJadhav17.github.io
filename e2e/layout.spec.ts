@@ -135,7 +135,7 @@ test.describe('hero on a phone', () => {
   test('résumé link is in the first screen, labels stay short, profiles share a row', async ({ page }, testInfo) => {
     test.skip(testInfo.project.name !== 'chromium', 'Chromium only')
     await page.goto('/')
-    const cta = await page.getByRole('link', { name: /download résumé/i }).boundingBox()
+    const cta = await page.getByRole('link', { name: /view résumé/i }).boundingBox()
     expect(cta!.y).toBeGreaterThanOrEqual(0)
     expect(cta!.y + cta!.height).toBeLessThanOrEqual(844)
 
@@ -315,7 +315,7 @@ for (const [width, height] of [
     await page.goto('/')
     await page.waitForTimeout(600)
     const m = await page.evaluate(() => {
-      const actions = document.querySelector('#home a[download]')!.parentElement!.getBoundingClientRect()
+      const actions = document.querySelector('#home a[href="/resume/"]')!.parentElement!.getBoundingClientRect()
       const stats = document.querySelector('#home ul.hero-in:last-of-type')!
       const portrait = document.querySelector('#home picture img')!.getBoundingClientRect()
       const labels = [...stats.querySelectorAll('li p:last-child')].map((p) => {
@@ -356,7 +356,7 @@ for (const hash of ['work', 'main']) {
 
 // The name sits at the left of the header at every width and never overlaps
 // the theme or menu buttons. From md the centred nav sits between the name
-// and the header's résumé download without touching either.
+// and the header's résumé link without touching either.
 for (const width of [320, 390, 768, 1440]) {
   test(`header name clears the buttons at ${width}px`, async ({ page }, testInfo) => {
     test.skip(testInfo.project.name !== 'chromium', 'Chromium only')
@@ -372,7 +372,7 @@ for (const width of [320, 390, 768, 1440]) {
     expect(nameBox.x + nameBox.width).toBeLessThanOrEqual(Math.min(...buttons) - 4)
     if (width >= 768) {
       const nav = (await page.locator('header nav[aria-label="Primary"]').boundingBox())!
-      const resume = (await page.locator('header a[download]:visible').boundingBox())!
+      const resume = (await page.locator('header a[href="/resume/"]:visible').boundingBox())!
       expect(nameBox.x + nameBox.width).toBeLessThanOrEqual(nav.x - 16)
       expect(nav.x + nav.width).toBeLessThanOrEqual(resume.x - 16)
     }
@@ -397,7 +397,7 @@ for (const [width, height] of [
       const claim = page.locator('#home > p').first()
       const bottoms = {
         claim: (await claim.boundingBox())!,
-        cta: (await page.getByRole('link', { name: /download résumé/i }).boundingBox())!,
+        cta: (await page.getByRole('link', { name: /view résumé/i }).boundingBox())!,
         lastStat: (await page.locator('#home ul.hero-in:last-of-type li').last().boundingBox())!,
       }
       for (const [name, box] of Object.entries(bottoms)) {

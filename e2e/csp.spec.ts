@@ -64,3 +64,14 @@ test('the 404 page has a CSP and no violations', async ({ page }) => {
   expect(await seen.violations()).toEqual([])
   expect(seen.errors).toEqual([])
 })
+
+test('the résumé page frames the PDF under its CSP with no violations', async ({ page }, ti) => {
+  const seen = await watch(page)
+  await page.goto('/resume/')
+  await expect(page.locator('meta[http-equiv="Content-Security-Policy"]')).toHaveCount(1)
+  await expect(page.getByRole('link', { name: 'Download PDF' })).toBeVisible()
+  // The embed is md and up only; a phone gets the buttons and never fetches the PDF.
+  await expect(page.locator('iframe')).toBeVisible({ visible: ti.project.name !== 'iphone' })
+  expect(await seen.violations()).toEqual([])
+  expect(seen.errors).toEqual([])
+})

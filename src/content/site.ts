@@ -34,6 +34,8 @@ export type Site = {
   social: SocialLink[]
   sameAs: string[] // profile URLs for structured data only, not shown in the UI (Kaggle, Credly, Devpost)
   resumePath: string
+  // The page that shows the PDF in the browser's viewer (src/pages/ResumePage.tsx).
+  resumePage: string
   education: Education
   analytics: { cloudflareToken: string }
 }
@@ -101,6 +103,7 @@ export const site: Site = {
   ],
   sameAs: ['https://www.kaggle.com/adityajadhav2622', 'https://www.credly.com/users/aditya-jadhav.57d69647', 'https://devpost.com/a6jadhav'],
   resumePath: '/Aditya_Jadhav_Resume.pdf',
+  resumePage: '/resume/',
   education: {
     degree: 'B.S. Computer Science',
     institution: 'UC San Diego',

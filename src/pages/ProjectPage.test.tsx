@@ -44,7 +44,7 @@ test('the award badge shows only when the project has an award', () => {
 
 test('ends with résumé, contact and next-project links', () => {
   render(<ProjectPage {...props} />)
-  expect(screen.getByRole('link', { name: /view résumé/i })).toHaveAttribute('href', site.resumePath)
+  expect(screen.getByRole('link', { name: /view résumé/i })).toHaveAttribute('href', site.resumePage)
   expect(screen.getByRole('link', { name: /contact me/i })).toHaveAttribute('href', '/#contact')
   // The next project is also in the More projects list; the first match is the big link.
   expect(screen.getAllByRole('link', { name: new RegExp(props.next.title) })[0]).toHaveAttribute(

@@ -8,7 +8,7 @@ import {
   type ComponentProps,
   type MouseEvent,
 } from 'react'
-import { Download, Menu } from 'lucide-react'
+import { FileText, Menu } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { Button } from '@/components/ui/button'
 import type { MobileSheet } from '@/components/layout/MobileSheet'
@@ -193,8 +193,8 @@ export function Navbar({ sectionIds, base = '' }: NavbarProps) {
 
         <div className="flex items-center gap-2">
           <Button asChild variant="outline" className="hidden md:inline-flex">
-            <a href={site.resumePath} download>
-              <Download aria-hidden="true" className="icon-nudge transition-transform duration-200 group-hover/button:translate-y-0.5" />
+            <a href={site.resumePage}>
+              <FileText aria-hidden="true" />
               Résumé
             </a>
           </Button>
@@ -254,8 +254,8 @@ export function Navbar({ sectionIds, base = '' }: NavbarProps) {
               </nav>
               <div className="mx-4 mt-4 border-t border-border pt-4">
                 <Button asChild variant="outline" className="w-full">
-                  <a href={site.resumePath} download onClick={() => setOpen(false)}>
-                    <Download aria-hidden="true" className="icon-nudge transition-transform duration-200 group-hover/button:translate-y-0.5" />
+                  <a href={site.resumePage} onClick={() => setOpen(false)}>
+                    <FileText aria-hidden="true" />
                     Résumé
                   </a>
                 </Button>
