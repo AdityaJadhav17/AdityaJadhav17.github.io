@@ -70,8 +70,12 @@ test('the résumé page frames the PDF under its CSP with no violations', async 
   await page.goto('/resume/')
   await expect(page.locator('meta[http-equiv="Content-Security-Policy"]')).toHaveCount(1)
   await expect(page.getByRole('link', { name: 'Download PDF' })).toBeVisible()
-  // The embed is md and up only; a phone gets the buttons and never fetches the PDF.
-  await expect(page.locator('iframe')).toBeVisible({ visible: ti.project.name !== 'iphone' })
+  // The embed is md and up only; a phone gets the SVG render instead.
+  const phone = ti.project.name === 'iphone'
+  await expect(page.locator('iframe')).toBeVisible({ visible: !phone })
+  const image = page.getByAltText(/résumé\. Tap to open the PDF/)
+  await expect(image).toBeVisible({ visible: phone })
+  if (phone) await expect.poll(() => image.evaluate((el: HTMLImageElement) => el.naturalWidth)).toBeGreaterThan(0)
   expect(await seen.violations()).toEqual([])
   expect(seen.errors).toEqual([])
 })
