@@ -6,9 +6,11 @@ import { Footer } from '@/components/layout/Footer'
 import { Button } from '@/components/ui/button'
 
 // The résumé PDF in the browser's own viewer, so a recruiter reads it without
-// downloading. Phones get the two buttons only: iOS Safari shows just page one
-// of an embedded PDF and Android Chrome shows none, so the embed is md and up.
-// The PDF is served same-origin; public/_headers lets this page frame it.
+// downloading. Phones can't show an embedded PDF (Android Chrome shows none),
+// so below md they get an SVG render of the same page instead, which taps
+// through to the PDF. The PDF is served same-origin; public/_headers lets this
+// page frame it. The SVG must be regenerated whenever the PDF changes: the
+// unit test pins the PDF's hash and says how.
 export function ResumePage() {
   return (
     <>
@@ -47,7 +49,17 @@ export function ResumePage() {
             </Button>
           </div>
         </div>
-        {/* loading="lazy" keeps a phone, where this is display:none, from fetching the PDF. */}
+        {/* loading="lazy" on both keeps each from being fetched where it is display:none. */}
+        <a href={site.resumePath} className="mt-8 block md:hidden">
+          <img
+            src={site.resumeImagePath}
+            alt={`${site.name}'s résumé. Tap to open the PDF.`}
+            width={612}
+            height={792}
+            loading="lazy"
+            className="h-auto w-full rounded-xl bg-white ring-1 ring-border"
+          />
+        </a>
         <iframe
           src={`${site.resumePath}#view=Fit`}
           title={`${site.name}'s résumé (PDF)`}
