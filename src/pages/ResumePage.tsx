@@ -49,7 +49,7 @@ export function ResumePage() {
         </div>
         {/* loading="lazy" keeps a phone, where this is display:none, from fetching the PDF. */}
         <iframe
-          src={`${site.resumePath}#view=FitH`}
+          src={`${site.resumePath}#view=Fit`}
           title={`${site.name}'s résumé (PDF)`}
           loading="lazy"
           className="mt-10 hidden h-[calc(100dvh-12rem)] min-h-[40rem] w-full rounded-xl bg-card ring-1 ring-border md:block"

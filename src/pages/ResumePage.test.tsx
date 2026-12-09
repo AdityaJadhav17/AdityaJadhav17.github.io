@@ -12,5 +12,5 @@ test('offers the PDF to download, to open, and embedded', () => {
   const open = screen.getByRole('link', { name: 'Open in new tab' })
   expect(open).toHaveAttribute('href', site.resumePath)
   expect(open).toHaveAttribute('target', '_blank')
-  expect(screen.getByTitle(/résumé \(PDF\)/)).toHaveAttribute('src', `${site.resumePath}#view=FitH`)
+  expect(screen.getByTitle(/résumé \(PDF\)/)).toHaveAttribute('src', `${site.resumePath}#view=Fit`)
 })
