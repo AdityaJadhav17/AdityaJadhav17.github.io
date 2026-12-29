@@ -15,7 +15,7 @@ export type Experience = {
   // Anchor suffix: the entry renders as #experience-<id> (hero stats link to it).
   id: string
   // 'leadership' (the two Irvine Valley College clubs) renders below the paid
-  // roles under its own subheading; order within and across groups is unchanged.
+  // roles as slim rows, whose visible line is highlights[0].
   group: 'work' | 'leadership'
   organization: string
   role: string
@@ -85,8 +85,8 @@ export const experience: Experience[] = [
     start: 'Aug 2023',
     end: 'Jun 2025',
     highlights: [
-      'Held both Outreach Officer and Treasurer roles, onboarding new members and managing the club budget',
       'Led 5+ hands-on workshops on penetration testing and network defense for 30+ members',
+      'Held both Outreach Officer and Treasurer roles, onboarding new members and managing the club budget',
       'Mentored 20+ students through ethical hacking labs',
     ],
   },

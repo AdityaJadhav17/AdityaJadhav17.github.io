@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from 'react'
 import { flushSync } from 'react-dom'
-import { Check, Copy, ExternalLink, Loader2, Mail } from 'lucide-react'
+import { Check, Copy, ExternalLink, Loader2 } from 'lucide-react'
 import { FaGithub, FaLinkedin } from 'react-icons/fa'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -12,8 +12,7 @@ import { site } from '@/content/site'
 const FORMSPREE_ENDPOINT = 'https://formspree.io/f/xblawgak'
 
 // The IA calls for "form and direct links" here, and these use Hero's
-// icon+label button treatment. Lucide's Mail glyph for the non-brand
-// email link, react-icons for GitHub/LinkedIn brand marks, ExternalLink as
+// icon+label button treatment: react-icons for GitHub/LinkedIn brand marks, ExternalLink as
 // the fallback for any future site.social entry this map doesn't recognize.
 const SOCIAL_ICONS: Record<string, typeof FaGithub> = {
   GitHub: FaGithub,
@@ -75,7 +74,7 @@ export function Contact() {
   // region speaks too.
   // Without the clipboard API (or when it refuses), select the address so
   // Ctrl/Cmd+C works and say so.
-  const addressRef = useRef<HTMLSpanElement>(null)
+  const addressRef = useRef<HTMLAnchorElement>(null)
   const announceTimer = useRef<number>(undefined)
   const [announcement, setAnnouncement] = useState('')
 
@@ -177,7 +176,7 @@ export function Contact() {
           </p>
         </Reveal.Item>
 
-        <div className="mt-8 grid gap-10 md:mt-12 md:grid-cols-[3fr_2fr]">
+        <div className="mt-8 grid gap-10 md:mt-12 md:grid-cols-[minmax(0,1fr)_21.5rem] lg:grid-cols-[3fr_2fr]">
           {/* The form is ONE Reveal.Item, never one per field. Staggering
               individual inputs animates elements a keyboard user may be
               tabbing toward, and moving a focus target is worse than not
@@ -300,45 +299,40 @@ export function Contact() {
           </Reveal.Item>
 
           <Reveal.Item>
-            <div className="flex flex-row flex-wrap gap-3 md:flex-col md:items-start">
-              <div className="flex basis-full flex-wrap items-center gap-x-3 gap-y-2">
-                <span ref={addressRef} className="font-mono text-sm break-all">
-                  {site.email}
-                </span>
-                <Button type="button" variant="outline" size="lg" onClick={copyEmail}>
-                  {announcement === 'Copied' ? (
-                    <Check aria-hidden="true" className="size-4" />
-                  ) : (
-                    <Copy aria-hidden="true" className="size-4" />
-                  )}
-                  {/* Both labels share one grid cell so the button keeps the
-                      wider label's width and nothing shifts on swap. */}
-                  <span className="grid">
-                    <span
-                      className={`col-start-1 row-start-1 ${announcement === 'Copied' ? 'invisible' : ''}`}
-                      aria-hidden={announcement === 'Copied' || undefined}
-                    >
-                      Copy email
-                    </span>
-                    <span
-                      className={`col-start-1 row-start-1 ${announcement === 'Copied' ? '' : 'invisible'}`}
-                      aria-hidden={announcement !== 'Copied' || undefined}
-                    >
-                      Copied
-                    </span>
+            <a
+              ref={addressRef}
+              href={`mailto:${site.email}`}
+              className="inline-flex min-h-11 items-center font-mono text-sm break-all text-foreground underline underline-offset-4 hover:decoration-2"
+            >
+              {site.email}
+            </a>
+            <div className="mt-2 flex flex-wrap gap-3">
+              <Button type="button" variant="outline" size="lg" onClick={copyEmail}>
+                {announcement === 'Copied' ? (
+                  <Check aria-hidden="true" className="size-4" />
+                ) : (
+                  <Copy aria-hidden="true" className="size-4" />
+                )}
+                {/* Both labels share one grid cell so the button keeps the
+                    wider label's width and nothing shifts on swap. */}
+                <span className="grid">
+                  <span
+                    className={`col-start-1 row-start-1 ${announcement === 'Copied' ? 'invisible' : ''}`}
+                    aria-hidden={announcement === 'Copied' || undefined}
+                  >
+                    Copy email
                   </span>
-                </Button>
-                <span aria-live="polite" className="sr-only">
-                  {announcement}
+                  <span
+                    className={`col-start-1 row-start-1 ${announcement === 'Copied' ? '' : 'invisible'}`}
+                    aria-hidden={announcement !== 'Copied' || undefined}
+                  >
+                    Copied
+                  </span>
                 </span>
-              </div>
-
-              <Button asChild variant="outline" size="lg">
-                <a href={`mailto:${site.email}`}>
-                  <Mail aria-hidden="true" className="size-4" />
-                  Email
-                </a>
               </Button>
+              <span aria-live="polite" className="sr-only">
+                {announcement}
+              </span>
 
               {site.social.map((link) => {
                 const Icon = SOCIAL_ICONS[link.label] ?? ExternalLink

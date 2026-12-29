@@ -46,34 +46,14 @@ export function About() {
           <h2 className="section-title">About</h2>
         </Reveal.Item>
 
-        <div className="mt-8 grid gap-10 md:mt-12 md:grid-cols-[3fr_2fr]">
-          <div className="space-y-8">
-            <Reveal.Item>
-              <p className="max-w-2xl text-base text-foreground">{ABOUT_PARAGRAPH}</p>
-            </Reveal.Item>
+        {/* Phone order is paragraph, credentials, skills: a recruiter should not
+            scroll past five groups of tags to find the degree. */}
+        <div className="mt-8 grid gap-8 md:mt-12 md:grid-cols-[3fr_2fr] md:grid-rows-[auto_1fr] md:gap-x-10">
+          <Reveal.Item>
+            <p className="max-w-2xl text-base text-foreground">{ABOUT_PARAGRAPH}</p>
+          </Reveal.Item>
 
-            <Reveal.Item>
-              <div className="space-y-4">
-                {SKILL_GROUPS.map(({ group, items }) => (
-                  <div key={group}>
-                    <h3 className="label">{group}</h3>
-                    <ul className="mt-3 flex flex-wrap gap-1.5">
-                      {items.map((skill) => (
-                        <li
-                          key={skill}
-                          className="rounded-md border border-border bg-muted px-2 py-0.5 font-mono text-xs text-muted-foreground"
-                        >
-                          {skill}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                ))}
-              </div>
-            </Reveal.Item>
-          </div>
-
-          <div className="space-y-6">
+          <div className="space-y-6 md:col-start-2 md:row-span-2 md:row-start-1">
             <Reveal.Item>
               <div>
                 <h3 className="label">
@@ -128,6 +108,26 @@ export function About() {
               </div>
             </Reveal.Item>
           </div>
+
+          <Reveal.Item>
+            <div className="space-y-4">
+              {SKILL_GROUPS.map(({ group, items }) => (
+                <div key={group}>
+                  <h3 className="label">{group}</h3>
+                  <ul className="mt-3 flex flex-wrap gap-1.5">
+                    {items.map((skill) => (
+                      <li
+                        key={skill}
+                        className="rounded-md border border-border bg-muted px-2 py-0.5 font-mono text-xs text-muted-foreground"
+                      >
+                        {skill}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </Reveal.Item>
         </div>
       </div>
     </Reveal>

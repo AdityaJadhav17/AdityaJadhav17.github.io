@@ -173,9 +173,9 @@ describe('Contact', () => {
       expect(container.querySelector('[aria-live="polite"]')).toHaveTextContent('Email selected')
     })
 
-    it('keeps the mailto link', () => {
+    it('shows the address once, as the mailto link', () => {
       render(<Contact />)
-      expect(screen.getByRole('link', { name: 'Email' })).toHaveAttribute('href', `mailto:${site.email}`)
+      expect(screen.getByRole('link', { name: site.email })).toHaveAttribute('href', `mailto:${site.email}`)
     })
   })
 })

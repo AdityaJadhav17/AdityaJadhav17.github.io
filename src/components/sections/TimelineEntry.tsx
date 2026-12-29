@@ -14,11 +14,6 @@ export function TimelineEntry({ entry, index, total }: TimelineEntryProps) {
   // .rail-dot in theme.css fills it as the drawn line arrives.
   const at = total > 1 ? index / (total - 1) : 0
 
-  // Leadership roles are one step lighter (smaller title, one heading level
-  // down under the "Leadership" subheading).
-  const minor = entry.group === 'leadership'
-  const Title = minor ? 'h4' : 'h3'
-
   // One grid per row, flat children, so the date can sit under the title below
   // lg and in its own left column from lg up without being written twice.
   // lg columns: date (8rem, right-aligned) | dot (12px) | content, with the
@@ -39,11 +34,9 @@ export function TimelineEntry({ entry, index, total }: TimelineEntryProps) {
         </span>
       </div>
 
-      <Title
-        className={`col-start-2 row-start-1 font-heading font-semibold text-foreground lg:col-start-3 lg:self-baseline ${minor ? 'text-base' : 'text-lg'}`}
-      >
+      <h3 className="col-start-2 row-start-1 font-heading text-lg font-semibold text-foreground lg:col-start-3 lg:self-baseline">
         {entry.role}
-      </Title>
+      </h3>
       <span className="col-start-2 row-start-2 text-xs whitespace-nowrap text-muted-foreground tabular-nums lg:col-start-1 lg:row-start-1 lg:justify-self-end lg:self-baseline">
         {entry.start} – {entry.end}
       </span>

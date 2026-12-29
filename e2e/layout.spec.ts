@@ -37,9 +37,10 @@ for (const width of [390, 768, 1440]) {
 // row at 1440) from measured 7843 and 10888.
 // Raised for the two UC San Diego pen-test lines from measured 7971 and 11140.
 // Lowered when the five smaller projects became slim rows: measured 6407 and 9813.
+// Lowered again when the two club roles did too: measured 6146 and 9339.
 for (const [width, height, max] of [
-  [1440, 900, 6550],
-  [390, 844, 9950],
+  [1440, 900, 6300],
+  [390, 844, 9500],
 ] as const) {
   test(`page stays under ${max}px tall at ${width}px with details closed`, async ({ page }, testInfo) => {
     test.skip(testInfo.project.name !== 'chromium', 'Chromium only')
@@ -154,10 +155,41 @@ test.describe('hero on a phone', () => {
     )
     expect(tooTall).toEqual([])
 
-    const gh = await page.locator('#home a[href*="github.com"]').boundingBox()
-    expect(gh!.y).toBe(cta!.y)
+    for (const name of ['GitHub', 'LinkedIn']) {
+      const profile = await page.locator('#home').getByRole('link', { name }).boundingBox()
+      expect(profile!.y, name).toBe(cta!.y)
+      expect(profile!.x + profile!.width, name).toBeLessThanOrEqual(390 - 20)
+    }
   })
 })
+
+// Tablets, and phones on their side: the portrait sits beside the text without
+// touching it, so an upright tablet reaches the work on its first screen.
+for (const [width, height] of [
+  [768, 1024],
+  [820, 1180],
+  [844, 390],
+  [1023, 768],
+] as const) {
+  test(`portrait sits beside the text at ${width}x${height}`, async ({ page }, testInfo) => {
+    test.skip(testInfo.project.name !== 'chromium', 'Chromium only')
+    await page.setViewportSize({ width, height })
+    await page.goto('/')
+    await page.waitForTimeout(600) // hero-in entrance settles (<= 400 ms)
+    const m = await page.evaluate(() => {
+      const box = (s: string) => document.querySelector(s)!.getBoundingClientRect()
+      const text = [...document.querySelectorAll('#home > p, #home a, #home ul.hero-in p')].map((e) => {
+        const r = document.createRange()
+        r.selectNodeContents(e)
+        return r.getBoundingClientRect().right
+      })
+      return { gap: box('#home picture img').left - Math.max(...text), claimTop: box('#home > p').top, imgBottom: box('#home picture img').bottom, workTop: box('#work h2').top }
+    })
+    expect(m.gap).toBeGreaterThanOrEqual(8)
+    expect(m.imgBottom).toBeGreaterThan(m.claimTop)
+    if (height > width) expect(m.workTop).toBeLessThan(height)
+  })
+}
 
 // B4: no dead band, and the portrait stays clear of the Capabilities list at
 // every desktop size, including short viewports where the hero is only as tall
@@ -271,7 +303,7 @@ test('experience dates sit beside their content at 1440px', async ({ page }, tes
     })
   })
   console.log('experience rows', JSON.stringify(rows))
-  expect(rows).toHaveLength(5)
+  expect(rows).toHaveLength(3)
   for (const r of rows) {
     expect(r.gap, r.id).toBeGreaterThan(0)
     expect(r.gap, r.id).toBeLessThanOrEqual(24)
@@ -282,6 +314,9 @@ test('experience dates sit beside their content at 1440px', async ({ page }, tes
     'experience-uc-san-diego-its',
     'experience-lumulus',
     'experience-nutrifitworld',
+  ])
+  // The club roles are slim rows, not timeline entries.
+  expect(await page.locator('#experience article').evaluateAll((els) => els.map((e) => e.id))).toEqual([
     'experience-ai-club',
     'experience-cybersecurity-club',
   ])

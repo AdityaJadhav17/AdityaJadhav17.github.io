@@ -1,6 +1,7 @@
 import { Award, BookOpen, ChevronDown, ExternalLink, FileText } from 'lucide-react'
 import { FaGithub, FaYoutube } from 'react-icons/fa'
 import type { Project } from '@/content/projects'
+import { SlimRow } from '@/components/SlimRow'
 import { TierChart } from '@/components/TierChart'
 import { cn } from '@/lib/utils'
 
@@ -277,56 +278,41 @@ export function ProjectCard({ project, pageHref }: ProjectCardProps) {
   )
 }
 
-// Every other project: one line with its name and result, which opens to the
-// links, the story and the screenshot. A native <details> like the card's, so it
-// works without JS, and its lazy image loads only once the row is open.
+// Every other project: a slim row that opens to the links, the story and the screenshot.
 export function ProjectRow({ project, pageHref }: ProjectCardProps) {
   return (
-    <article id={`project-${project.id}`} className="border-b border-border">
-      <details className="group">
-        <summary className="grid cursor-pointer list-none grid-cols-[minmax(0,1fr)_auto] items-center gap-x-6 gap-y-1 py-5 select-none md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)_auto] [&::-webkit-details-marker]:hidden">
-          <div>
-            <h3 className="font-heading text-lg font-semibold text-foreground underline-offset-4 group-open:no-underline [summary:hover_&]:underline">
-              {project.title}
-            </h3>
-            {project.award && <HackathonLabel />}
+    <SlimRow
+      id={`project-${project.id}`}
+      title={project.title}
+      meta={project.award && <HackathonLabel />}
+      result={<Outcome project={project} />}
+    >
+      <div className="grid gap-6 pt-2 pb-10 md:grid-cols-[minmax(0,1fr)_45%] md:gap-10">
+        <div className="space-y-4">
+          <div className="space-y-1">
+            <p className="text-base text-foreground">{project.summary}</p>
+            {project.context && <p className="label">{project.context}</p>}
           </div>
-          <p className="text-sm text-muted-foreground md:text-base">
-            <Outcome project={project} />
-          </p>
-          <ChevronDown
-            aria-hidden="true"
-            className="col-start-2 row-span-2 row-start-1 size-5 text-muted-foreground transition-transform duration-200 group-open:rotate-180 md:col-start-3 md:row-span-1"
-          />
-        </summary>
-
-        <div className="grid gap-6 pt-2 pb-10 md:grid-cols-[minmax(0,1fr)_45%] md:gap-10">
-          <div className="space-y-4">
-            <div className="space-y-1">
-              <p className="text-base text-foreground">{project.summary}</p>
-              {project.context && <p className="label">{project.context}</p>}
-            </div>
-            <ProjectLinks project={project} pageHref={pageHref} />
-            <ProjectStory project={project} />
-          </div>
-          {project.image && (
-            <img
-              src={project.image.src}
-              srcSet={project.image.srcSet}
-              sizes={ROW_SIZES}
-              alt={project.image.alt}
-              width={project.image.width}
-              height={project.image.height}
-              loading="lazy"
-              decoding="async"
-              className={cn(
-                'aspect-[2/1] w-full self-start rounded-md object-cover ring-1 ring-border md:rounded-lg',
-                project.image.tone === 'light' && 'dark:brightness-[.85]',
-              )}
-            />
-          )}
+          <ProjectLinks project={project} pageHref={pageHref} />
+          <ProjectStory project={project} />
         </div>
-      </details>
-    </article>
+        {project.image && (
+          <img
+            src={project.image.src}
+            srcSet={project.image.srcSet}
+            sizes={ROW_SIZES}
+            alt={project.image.alt}
+            width={project.image.width}
+            height={project.image.height}
+            loading="lazy"
+            decoding="async"
+            className={cn(
+              'aspect-[2/1] w-full self-start rounded-md object-cover ring-1 ring-border md:rounded-lg',
+              project.image.tone === 'light' && 'dark:brightness-[.85]',
+            )}
+          />
+        )}
+      </div>
+    </SlimRow>
   )
 }

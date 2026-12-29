@@ -33,7 +33,7 @@ export function HeroPortrait() {
     // left only ~41px at 1440; 5% restores ~70px. Below roughly 50px the proof
     // labels start reading as though they sit on the subject's arm, which is
     // dark text on dark clothing in the light theme.
-    className="pointer-events-none flex justify-center lg:absolute lg:inset-x-0 lg:bottom-0 lg:justify-end lg:pr-[5%]"
+    className="pointer-events-none flex justify-center md:max-lg:col-start-2 md:max-lg:row-span-5 md:max-lg:row-start-1 md:max-lg:self-end lg:absolute lg:inset-x-0 lg:bottom-0 lg:justify-end lg:pr-[5%]"
     >
       <div className="relative">
         {/* Sits behind the portrait. Purely presentational, so it is hidden
@@ -53,7 +53,7 @@ export function HeroPortrait() {
             loading="eager"
             decoding="async"
             fetchPriority="high"
-            className="relative h-[38vh] w-auto max-w-none object-contain object-bottom sm:h-[46vh] lg:h-[min(62vh,35rem,max(12rem,calc(100dvh-366px)))]"
+            className="relative h-[38vh] w-auto max-w-none object-contain object-bottom sm:h-[46vh] md:max-lg:h-auto md:max-lg:w-80 lg:h-[min(62vh,35rem,max(12rem,calc(100dvh-366px)))]"
           />
         </picture>
       </div>
