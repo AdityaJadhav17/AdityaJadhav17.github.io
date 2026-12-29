@@ -3,7 +3,8 @@
 // card in projects.ts. Limits are the constants in src/backend/server.js.
 // GitHub logins map to the README's first names by role and commit names.
 // The README lists Aditya as Technical Lead for CI/CD and architecture; team
-// lead and Scrum Master are his own account. The sources stay in this comment:
+// lead and Scrum Master are his own account, as are the team size (12 people
+// including him; the README names 11) and the rank (2026-12-29). The sources stay in this comment:
 // the page states the facts without citing the README or the pull requests.
 import type { CaseStudy } from '../case-study'
 
@@ -11,20 +12,21 @@ const study: CaseStudy = {
   slug: 'watchtower',
   title: 'WatchTower: Web Observability SDK and Dashboard',
   description:
-    'WatchTower is a web observability tool from UC San Diego CSE 110: a browser SDK, a Node.js ingest API and a Clerk-secured dashboard. I led the team of 11.',
+    'WatchTower is a web observability tool: a browser SDK, an ingest API and a live dashboard. I led 11 engineers, and we ranked first of the 6 teams assigned it.',
   facts: {
     result: 'Deployed browser SDK, ingest API and live dashboard',
     role: 'Team lead and tech lead: CI, sign-in, data isolation',
-    team: '11 people',
+    team: '12 people',
   },
   highlights: [
-    'Led the team of 11 to a deployed product: a browser SDK, an ingest API and a live dashboard.',
+    'Led 11 engineers to a deployed product: a browser SDK, an ingest API and a live dashboard.',
+    'Ranked first of the 6 teams assigned WatchTower in a 22-team course.',
     "Kept each account's data separate by verifying every Clerk session token on the server and scoping every dashboard query to its user.",
     'Found and closed three access-control holes in my own code in a security review after the course, each with a regression test.',
   ],
   dateCreated: '2026-04',
   published: '2026-11-12',
-  updated: '2026-11-13',
+  updated: '2026-12-29',
   keywords: [
     'WatchTower',
     'web observability',
@@ -51,7 +53,7 @@ const study: CaseStudy = {
           p: 'A team running a web app in production needs to know which errors users hit, how fast pages load, which routes are slow and what users do. The usual answer is a vendor agent. WatchTower gives that view from a small script you add to a page and a backend you run yourself.',
         },
         {
-          p: 'We were Team 09 in CSE 110 at UC San Diego in spring 2026, and we built it to deploy and run as a real product.',
+          p: 'We were Team 09 in CSE 110 at UC San Diego in spring 2026, and we built it to deploy and run as a real product. Six of the 22 teams in the course were assigned WatchTower, and ours ranked first of the six.',
         },
       ],
     },
@@ -59,7 +61,7 @@ const study: CaseStudy = {
       heading: 'What I built',
       body: [
         {
-          p: "I led the team of 11 as team lead and Scrum Master, and I was the technical lead for CI/CD and architecture. My own code is the test pipeline, the sign-in, and the rule that each account sees only its own data.",
+          p: "I led 11 engineers as team lead and Scrum Master, and I was the technical lead for CI/CD and architecture. My own code is the test pipeline, the sign-in, and the rule that each account sees only its own data.",
         },
         {
           ul: [
@@ -72,7 +74,7 @@ const study: CaseStudy = {
           ],
         },
         {
-          p: "Ten teammates wrote most of WatchTower's code. Hieu, James, Alex, Hemendra and Fahad built the dashboards, the landing page and the privacy dialogs. Woosik added Beacon delivery and fuller page timing to the SDK. Jason and Daniel built the Postgres storage and the analytics history, and Waleed wrote the event schema and the alerts. Fahad led product and process, and Josh wrote the requirements and retrospectives.",
+          p: "My teammates wrote most of WatchTower's code. Hieu, James, Alex, Hemendra and Fahad built the dashboards, the landing page and the privacy dialogs. Woosik added Beacon delivery and fuller page timing to the SDK. Jason and Daniel built the Postgres storage and the analytics history, and Waleed wrote the event schema and the alerts. Fahad led product and process, and Josh wrote the requirements and retrospectives.",
         },
       ],
     },

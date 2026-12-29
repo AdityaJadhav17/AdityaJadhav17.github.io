@@ -1,4 +1,4 @@
-import { BookOpen, ChevronDown, ExternalLink, FileText } from 'lucide-react'
+import { Award, BookOpen, ChevronDown, ExternalLink, FileText } from 'lucide-react'
 import { FaGithub, FaYoutube } from 'react-icons/fa'
 import type { Project } from '@/content/projects'
 import { TierChart } from '@/components/TierChart'
@@ -175,6 +175,13 @@ export function ProjectCard({ project, className, layout = 'stacked', pageHref }
           </h3>
           <p className="text-sm text-muted-foreground">{project.summary}</p>
           {project.context && <p className="label">{project.context}</p>}
+          {/* The full award text is in the outcome line and on the project page. */}
+          {project.award && (
+            <p className="inline-flex items-center gap-1.5 pt-1 text-sm font-medium text-card-foreground">
+              <Award aria-hidden="true" className="size-4 shrink-0 stroke-accent-signal" />
+              Hackathon winner
+            </p>
+          )}
         </div>
 
         <p className="text-base text-card-foreground">

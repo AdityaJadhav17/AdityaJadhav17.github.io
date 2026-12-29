@@ -31,6 +31,15 @@ describe('ProjectCard', () => {
     expect(screen.getByRole('link', { name: new RegExp(`^Code *for ${p.title}$`) })).toBeInTheDocument()
   })
 
+  it('marks exactly the award projects as hackathon wins', () => {
+    projects.forEach((p) => {
+      const { unmount } = render(<ProjectCard project={p} />)
+      expect(screen.queryAllByText('Hackathon winner'), p.id).toHaveLength(p.award ? 1 : 0)
+      unmount()
+    })
+    expect(projects.filter((p) => p.award)).toHaveLength(3) // the hero says 3x
+  })
+
   it('renders an outcome without a metric as plain text', () => {
     const p = byId('personal-tracker')
     render(<ProjectCard project={p} />)

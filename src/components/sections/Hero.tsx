@@ -54,6 +54,8 @@ export function Hero() {
         <p className="label mt-2">
           {site.discipline}
         </p>
+        {/* Below lg the Currently block sits under the portrait, a screen away. */}
+        <p className="mt-1 text-sm text-foreground lg:hidden">{currentRoles[0]}</p>
       </div>
 
       {/* The claim. The single most important sentence on the site, so it is
@@ -128,7 +130,7 @@ export function Hero() {
       {/* The two metadata columns span the identity and claim rows and sit
           at the top of them, so their height no longer sets the identity
           row's: the claim starts right under the name. */}
-      <div style={step(3)} className="hero-in relative z-10 lg:col-start-3 lg:row-span-2 lg:row-start-1 lg:self-start">
+      <div style={step(3)} className="hero-in relative z-10 hidden lg:block lg:col-start-3 lg:row-span-2 lg:row-start-1 lg:self-start">
         <p id="hero-currently" className="label">Currently</p>
         <ul aria-labelledby="hero-currently" className="mt-3 space-y-1.5">
           {currentRoles.map((role) => (

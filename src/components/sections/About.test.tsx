@@ -4,11 +4,11 @@ import { About } from './About'
 import { Footer } from '@/components/layout/Footer'
 
 const GROUPS: Record<string, string[]> = {
-  Languages: ['Python', 'C++', 'Java', 'JavaScript', 'TypeScript', 'C#', 'SQL', 'Bash', 'HTML/CSS'],
-  'AI and ML': ['PyTorch', 'TensorFlow', 'NumPy', 'OpenCV', 'YOLOv8', 'LangGraph'],
-  'Web, backend and desktop': ['React', 'Node.js', 'FastAPI', 'ASP.NET Core', 'Supabase', 'Qt'],
-  Security: ['Nmap', 'OWASP'],
-  'Tools and cloud': ['Git', 'Linux', 'Docker', 'AWS', 'Playwright'],
+  Languages: ['Python', 'TypeScript', 'JavaScript', 'C++', 'Java', 'C#', 'SQL', 'Bash', 'HTML/CSS'],
+  'AI and ML': ['LLM evaluation', 'LLM security testing', 'LangGraph', 'Claude API', 'Gemini API', 'PyTorch', 'YOLOv8', 'OpenCV', 'Stable-Baselines3'],
+  'Web, backend and desktop': ['React', 'Next.js', 'Node.js', 'FastAPI', 'ASP.NET Core', 'PostgreSQL', 'Supabase', 'Prisma', 'Clerk', 'Qt'],
+  Security: ['Burp Suite', 'Nmap', 'OWASP Top 10', 'MITRE ATT&CK', 'MITRE ATLAS', 'NIST SP 800-171', 'CMMC'],
+  'Tools and cloud': ['Git', 'GitHub Actions', 'Docker', 'AWS', 'Linux', 'Playwright', 'Jest', 'Vitest'],
 }
 
 describe('About skills', () => {

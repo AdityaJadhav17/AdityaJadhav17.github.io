@@ -84,7 +84,7 @@ export const projects: Project[] = [
     slug: 'watchtower',
     title: 'WatchTower',
     summary: 'A lightweight tool that shows web teams the errors, slowdowns and user activity on their live site.',
-    outcome: 'Led 11 engineers to a deployed SDK, ingest API and live dashboard',
+    outcome: 'Led 11 engineers to a deployed SDK, ingest API and live dashboard, ranked first of the 6 teams assigned it',
     metric: '11 engineers',
     problem:
       'Web teams need lightweight production visibility for JS errors, latency, and user activity without a heavyweight vendor agent.',
@@ -94,23 +94,22 @@ export const projects: Project[] = [
     result:
       'A deployed browser SDK, ingest API and live dashboard. In a security review after the course I found three access-control holes in my own code and closed them, each with a regression test.',
     image: {
-      src: '/watchtower-light-1100.webp',
+      src: '/watchtower-health-1100.webp',
       srcSet:
-        '/watchtower-light-480.webp 480w, /watchtower-light-640.webp 640w, /watchtower-light-680.webp 680w, /watchtower-light-960.webp 960w, /watchtower-light-1100.webp 1100w',
+        '/watchtower-health-480.webp 480w, /watchtower-health-640.webp 640w, /watchtower-health-680.webp 680w, /watchtower-health-960.webp 960w, /watchtower-health-1100.webp 1100w',
       mobileSrcSet:
-        '/watchtower-light-m-480.webp 480w, /watchtower-light-m-640.webp 640w, /watchtower-light-m-780.webp 780w',
+        '/watchtower-health-m-480.webp 480w, /watchtower-health-m-640.webp 640w, /watchtower-health-m-960.webp 960w, /watchtower-health-m-1280.webp 1280w',
       width: 1100,
       height: 688,
-      alt: "WatchTower's Production health page, with a percentage score for each of availability, errors, latency, signal and feedback",
-      tone: 'light',
+      alt: "WatchTower's Production health page with demo data: an 83% reliability score built from availability, errors, latency, signal and feedback",
+      tone: 'dark',
     },
     links: {
       github: 'https://github.com/cse110-sp26-group09/Watchtower-Course-Project',
       live: 'https://cse110-sp26-group09.github.io/Watchtower-Course-Project/',
     },
     featured: true,
-    // Owner, 2026-10-06: he led 11 engineers. "11-person team" contradicted that, so the team size is not stated.
-    // 2026-11-11: the owner re-confirmed this wording after the README's 11-member role table was raised.
+    // Owner, 2026-12-29: 12 people including him, so he led 11. The rank is among the 6 teams assigned WatchTower, never "of 22".
     context: 'UC San Diego course project (CSE 110)',
   },
   {
