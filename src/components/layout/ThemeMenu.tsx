@@ -32,20 +32,20 @@ export function ThemeMenu() {
   const triggerId = useId()
   const menuId = useId()
 
-  useEffect(() => setSnap(read()), [])
-
-  // While following the OS, re-apply when its preference changes.
-  const following = snap?.theme === 'system'
+  // Follow the OS while the choice is System. Listen before the label is set:
+  // in two effects, an OS change between them was missed and never corrected.
   useEffect(() => {
-    if (!following) return
     const query = window.matchMedia('(prefers-color-scheme: dark)')
     const apply = () => {
+      // The attribute, not storage: a choice still holds when storage is blocked.
+      if ((document.documentElement.dataset.themePref ?? getStoredTheme()) !== 'system') return
       setTheme('system')
       setSnap(read())
     }
     query.addEventListener('change', apply)
+    setSnap(read())
     return () => query.removeEventListener('change', apply)
-  }, [following])
+  }, [])
 
   function load() {
     import('@/components/layout/ThemeMenuContent').then(

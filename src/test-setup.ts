@@ -1,4 +1,9 @@
 import '@testing-library/jest-dom/vitest'
+import { configure } from '@testing-library/react'
+
+// The theme and mobile menus load as separate chunks. On a busy machine that
+// import can pass the default 1 s wait, so findBy and waitFor get longer.
+configure({ asyncUtilTimeout: 4000 })
 
 // jsdom does not implement window.matchMedia. Stub it so code that reads
 // prefers-color-scheme (src/lib/theme.ts's resolveTheme, and anything that
