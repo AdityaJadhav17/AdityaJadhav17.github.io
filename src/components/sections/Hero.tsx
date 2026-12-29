@@ -1,21 +1,14 @@
 import type { CSSProperties, MouseEvent } from 'react'
-import { ExternalLink, FileText } from 'lucide-react'
-import { FaGithub, FaLinkedin } from 'react-icons/fa'
+import { FileText } from 'lucide-react'
+import { FaGithub } from 'react-icons/fa'
 import { HeroPortrait } from '@/components/sections/HeroPortrait'
 import { Button } from '@/components/ui/button'
 import { openHashTarget } from '@/lib/hash'
 import { currentRoles, site } from '@/content/site'
 
-// lucide-react ships no brand/logo marks (Github/Linkedin/Youtube all
-// resolve undefined), so official brand glyphs come from react-icons,
-// already a dependency (Footer.tsx, Contact.tsx). Lucide stays the icon set
-// for every non-brand UI icon (FileText, above). ExternalLink is kept as the
-// fallback glyph for a social label this map doesn't recognize, so an
-// unexpected future entry in site.social still renders sensibly.
-const SOCIAL_ICONS: Record<string, typeof FaGithub> = {
-  GitHub: FaGithub,
-  LinkedIn: FaLinkedin,
-}
+// lucide-react ships no brand marks, so the GitHub glyph comes from react-icons.
+// One primary and one secondary action here; LinkedIn is in Contact.
+const github = site.social.find((link) => link.label === 'GitHub')!
 
 // Hero entrance step: the .hero-in CSS class staggers by --i (theme.css).
 const step = (i: number) => ({ '--i': i }) as CSSProperties
@@ -85,26 +78,21 @@ export function Hero() {
       </p>
 
       {/* Actions. Not animated: the primary CTA is visible from first paint.
-          Phone: résumé full width, the two profiles side by side below it. */}
+          Phone: the two share one row. */}
       <div className="relative z-10 grid grid-cols-2 gap-3 sm:flex sm:flex-wrap sm:items-center lg:col-span-2 lg:col-start-1 lg:row-start-4 lg:mt-6">
-        <Button asChild size="lg" className="col-span-2 h-11">
+        <Button asChild size="lg" className="h-11">
           <a href={site.resumePage}>
             <FileText aria-hidden="true" />
             View résumé
           </a>
         </Button>
 
-        {site.social.map((link) => {
-          const Icon = SOCIAL_ICONS[link.label] ?? ExternalLink
-          return (
-            <Button key={link.label} asChild variant="outline" size="lg" className="h-11">
-              <a href={link.url} target="_blank" rel="noopener noreferrer">
-                <Icon aria-hidden="true" className="size-4" />
-                {link.label}
-              </a>
-            </Button>
-          )
-        })}
+        <Button asChild variant="outline" size="lg" className="h-11">
+          <a href={github.url} target="_blank" rel="noopener noreferrer">
+            <FaGithub aria-hidden="true" className="size-4" />
+            {github.label}
+          </a>
+        </Button>
       </div>
 
       {/* Proof. A recruiter who reads nothing else should still leave with a
@@ -126,7 +114,7 @@ export function Hero() {
               <p className="w-32 shrink-0 whitespace-nowrap text-xl font-semibold text-accent-ink tabular-nums underline-offset-4 group-hover:underline group-focus-visible:underline sm:w-auto">
                 {point.value}
               </p>
-              <p className="text-[0.8125rem] leading-snug text-muted-foreground sm:mt-1">{point.label}</p>
+              <p className="text-sm leading-snug text-muted-foreground sm:mt-1">{point.label}</p>
             </a>
           </li>
         ))}

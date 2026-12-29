@@ -55,7 +55,7 @@ export const site: Site = {
   // LLM grounding breaks, Synthetic-to-Real measures where models fail on
   // real data, WatchTower catches production errors, and the UC San Diego
   // role is authorized penetration testing and control-gap assessment.
-  positioning: 'I build software and find where it breaks.',
+  positioning: 'I build software and find where it breaks',
 
   // The framing that sits under the name, the way a studio states its
   // discipline. Narrower than the roles list, broader than any single project.

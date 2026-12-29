@@ -51,7 +51,7 @@ export function TimelineEntry({ entry, index, total }: TimelineEntryProps) {
         {entry.organization}
         {entry.location ? ` · ${entry.location}` : ''}
       </p>
-      <ul className="col-start-2 row-start-4 mt-3 max-w-[70ch] list-disc space-y-1.5 pb-2 pl-5 text-[0.9375rem] text-foreground lg:col-start-3 lg:row-start-3">
+      <ul className="col-start-2 row-start-4 mt-3 max-w-[70ch] list-disc space-y-1.5 pb-2 pl-5 text-base text-foreground lg:col-start-3 lg:row-start-3">
         {entry.highlights.map((highlight) => (
           <li key={highlight}>{highlight}</li>
         ))}

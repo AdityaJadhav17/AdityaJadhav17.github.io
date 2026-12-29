@@ -19,7 +19,7 @@ type ProjectCardProps = {
 }
 
 // One shape for every project card. Collapsed it is poster, title, context,
-// one outcome line (the metric in accent ink), five stack tags, links; the Problem
+// one outcome line (the metric semibold), five stack tags, links; the Problem
 // -> What I built -> Stack -> Result story sits in a <details> below.
 // `result` is optional and the card reads as complete without it;
 // `project.image` is optional (talk-to-robot draws a chart instead) and falls back to
@@ -179,7 +179,7 @@ export function ProjectCard({ project, className, layout = 'stacked', pageHref }
 
         <p className="text-base text-card-foreground">
           {before}
-          {metric && <span className="font-semibold text-accent-ink tabular-nums">{metric}</span>}
+          {metric && <span className="font-semibold tabular-nums">{metric}</span>}
           {after}
         </p>
 

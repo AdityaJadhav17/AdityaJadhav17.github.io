@@ -11,9 +11,8 @@ import { site } from '@/content/site'
 
 const FORMSPREE_ENDPOINT = 'https://formspree.io/f/xblawgak'
 
-// Same brand-mark map and fallback as Hero.tsx. The IA calls for "form and
-// direct links" here, and these mirror Hero's icon+label treatment exactly
-// rather than inventing a third style. Lucide's Mail glyph for the non-brand
+// The IA calls for "form and direct links" here, and these use Hero's
+// icon+label button treatment. Lucide's Mail glyph for the non-brand
 // email link, react-icons for GitHub/LinkedIn brand marks, ExternalLink as
 // the fallback for any future site.social entry this map doesn't recognize.
 const SOCIAL_ICONS: Record<string, typeof FaGithub> = {
@@ -164,16 +163,9 @@ export function Contact() {
     <Reveal
       as="section"
       id="contact"
-      className="relative overflow-hidden border-t border-border py-16 md:py-24"
+      className="border-t border-border py-16 md:py-24"
     >
-      {/* Decorative dot grid. This section is mostly form and whitespace, and
-          without it the page ends on a flat void. Radially masked in
-          theme.css so it fades out rather than tiling to a hard edge, and
-          purely presentational, so it is hidden from assistive technology
-          and cannot receive pointer events. */}
-      <div aria-hidden="true" className="dot-grid pointer-events-none absolute inset-0" />
-
-      <div className="container-site relative">
+      <div className="container-site">
         <Reveal.Item>
           <h2 className="section-title">Contact</h2>
         </Reveal.Item>
