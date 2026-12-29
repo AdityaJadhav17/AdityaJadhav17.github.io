@@ -72,7 +72,7 @@ test('fonts are self-hosted and load', async ({ page, browserName }) => {
     getComputedStyle(document.querySelector('h1')!).fontFamily,
     getComputedStyle(document.querySelector('#about p')!).fontFamily,
     getComputedStyle(document.querySelector('#home ul li p')!).fontFamily, // hero stat value
-    getComputedStyle(document.querySelector('#about ul li')!).fontFamily, // skill tag
+    getComputedStyle(document.querySelector('#about li.font-mono')!).fontFamily, // skill tag
   ])
   expect(stacks[0]).toContain('Archivo Variable')
   expect(stacks[1]).toContain('Archivo Variable')

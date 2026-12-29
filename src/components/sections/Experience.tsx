@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { experience } from '@/content/experience'
 import { Reveal } from '@/components/motion/Reveal'
+import { SlimRow } from '@/components/SlimRow'
 import { railProgress } from '@/lib/motion'
 import { TimelineEntry } from '@/components/sections/TimelineEntry'
 
@@ -13,13 +14,10 @@ import { TimelineEntry } from '@/components/sections/TimelineEntry'
 // one continuous track down the whole list, with an accent line drawn over it
 // whose height follows scroll position, because a scrubbed draw needs a single
 // element to scale rather than five independent ones.
-// Paid roles first, then the club roles under a "Leadership" subheading. One
-// rail runs through both lists; the subheading sits in the content column so
-// the rail never strikes through it.
-const groups = [
-  { id: 'work', entries: experience.filter((e) => e.group === 'work') },
-  { id: 'leadership', entries: experience.filter((e) => e.group === 'leadership') },
-]
+// Paid roles on the timeline; the club roles are slim rows under "Leadership",
+// the same treatment as the smaller projects in Work.
+const jobs = experience.filter((e) => e.group === 'work')
+const clubs = experience.filter((e) => e.group === 'leadership')
 
 export function Experience() {
   const listRef = useRef<HTMLDivElement>(null)
@@ -70,24 +68,38 @@ export function Experience() {
             className="rail-line absolute top-2 bottom-2 left-[7px] w-px origin-top bg-accent-signal lg:left-[calc(8rem+10px)]"
           />
 
-          {groups.map(({ id, entries }) => (
-            <div key={id} className={id === 'leadership' ? 'mt-12' : undefined}>
-              {id === 'leadership' && (
-                <h3 className="label mb-6 pl-8 sm:pl-10 lg:pl-[calc(8rem+22px)]">Leadership</h3>
-              )}
-              <ol className="space-y-10">
-                {entries.map((entry) => (
-                  <TimelineEntry
-                    key={`${entry.organization}-${entry.role}`}
-                    entry={entry}
-                    index={experience.indexOf(entry)}
-                    total={experience.length}
-                  />
-                ))}
-              </ol>
-            </div>
-          ))}
+          <ol className="space-y-10">
+            {jobs.map((entry, index) => (
+              <TimelineEntry key={entry.id} entry={entry} index={index} total={jobs.length} />
+            ))}
+          </ol>
         </div>
+
+        <Reveal.Item>
+          <h3 className="label mt-12">Leadership</h3>
+          <div className="mt-4 border-t border-border">
+            {clubs.map(({ id, role, organization, start, end, highlights }) => (
+              <SlimRow
+                key={id}
+                id={`experience-${id}`}
+                title={role}
+                as="h4"
+                meta={
+                  <p className="text-sm text-muted-foreground">
+                    {organization}, <span className="whitespace-nowrap tabular-nums">{start} – {end}</span>
+                  </p>
+                }
+                result={highlights[0]}
+              >
+                <ul className="max-w-[70ch] list-disc space-y-1.5 pt-1 pb-8 pl-5 text-base text-foreground">
+                  {highlights.slice(1).map((highlight) => (
+                    <li key={highlight}>{highlight}</li>
+                  ))}
+                </ul>
+              </SlimRow>
+            ))}
+          </div>
+        </Reveal.Item>
       </div>
     </Reveal>
   )

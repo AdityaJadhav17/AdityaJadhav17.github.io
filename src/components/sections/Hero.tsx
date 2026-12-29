@@ -1,14 +1,17 @@
 import type { CSSProperties, MouseEvent } from 'react'
 import { FileText } from 'lucide-react'
-import { FaGithub } from 'react-icons/fa'
+import { FaGithub, FaLinkedin } from 'react-icons/fa'
 import { HeroPortrait } from '@/components/sections/HeroPortrait'
 import { Button } from '@/components/ui/button'
 import { openHashTarget } from '@/lib/hash'
 import { currentRoles, site } from '@/content/site'
 
-// lucide-react ships no brand marks, so the GitHub glyph comes from react-icons.
-// One primary and one secondary action here; LinkedIn is in Contact.
-const github = site.social.find((link) => link.label === 'GitHub')!
+// lucide-react ships no brand marks, so these glyphs come from react-icons.
+// The résumé is the one primary action; the two profiles are secondary.
+const profiles = [
+  { ...site.social.find((link) => link.label === 'GitHub')!, Icon: FaGithub },
+  { ...site.social.find((link) => link.label === 'LinkedIn')!, Icon: FaLinkedin },
+]
 
 // Hero entrance step: the .hero-in CSS class staggers by --i (theme.css).
 const step = (i: number) => ({ '--i': i }) as CSSProperties
@@ -25,7 +28,9 @@ const openDetails = (e: MouseEvent<HTMLAnchorElement>) =>
 // the supporting metadata. That puts the claim, the primary CTA and all three
 // figures in the first phone screen instead of under a tall portrait. The
 // claim is only capped to 14ch at `lg`; below that it fills the width so it
-// sets in three lines on a 390px phone. At `lg` the same children
+// sets in three lines on a 390px phone. From `md` (tablets, phones on their
+// side) the portrait sits beside that stack and the capabilities run
+// underneath, so the first tablet screen reaches the work. At `lg` the same children
 // are placed explicitly by row and column: metadata across the top, the claim
 // directly under it, availability and actions beneath the claim, proof under
 // the actions, portrait absolutely positioned behind the right half.
@@ -44,7 +49,7 @@ export function Hero() {
   return (
     <section
       id="home"
-      className="container-site relative grid min-h-[calc(100dvh-4rem-1px)] grid-cols-1 content-start gap-y-5 sm:gap-y-6 overflow-hidden pt-8 pb-16 lg:grid-cols-4 lg:content-stretch lg:gap-x-8 lg:grid-rows-[auto_auto_auto_auto_1fr] lg:gap-y-0 lg:py-12"
+      className="container-site relative grid grid-cols-1 content-start gap-y-5 overflow-hidden pt-8 pb-16 sm:gap-y-6 md:grid-cols-[minmax(0,1fr)_20rem] md:gap-x-8 lg:min-h-[calc(100dvh-4rem-1px)] lg:grid-cols-4 lg:content-stretch lg:grid-rows-[auto_auto_auto_auto_1fr] lg:gap-y-0 lg:py-12"
     >
       {/* Identity */}
       <div style={step(0)} className="hero-in relative z-10 lg:col-span-2 lg:col-start-1 lg:row-start-1">
@@ -80,8 +85,8 @@ export function Hero() {
       </p>
 
       {/* Actions. Not animated: the primary CTA is visible from first paint.
-          Phone: the two share one row. */}
-      <div className="relative z-10 grid grid-cols-2 gap-3 sm:flex sm:flex-wrap sm:items-center lg:col-span-2 lg:col-start-1 lg:row-start-4 lg:mt-6">
+          Phone: all three share one row, the profiles as icons. */}
+      <div className="relative z-10 grid grid-cols-[1fr_auto_auto] gap-3 sm:flex sm:flex-wrap sm:items-center lg:col-span-2 lg:col-start-1 lg:row-start-4 lg:mt-6">
         <Button asChild size="lg" className="h-11">
           <a href={site.resumePage}>
             <FileText aria-hidden="true" />
@@ -89,12 +94,14 @@ export function Hero() {
           </a>
         </Button>
 
-        <Button asChild variant="outline" size="lg" className="h-11">
-          <a href={github.url} target="_blank" rel="noopener noreferrer">
-            <FaGithub aria-hidden="true" className="size-4" />
-            {github.label}
-          </a>
-        </Button>
+        {profiles.map(({ label, url, Icon }) => (
+          <Button key={label} asChild variant="outline" size="lg" className="h-11 min-w-12">
+            <a href={url} target="_blank" rel="noopener noreferrer">
+              <Icon aria-hidden="true" className="size-5 sm:size-4" />
+              <span className="sr-only sm:not-sr-only">{label}</span>
+            </a>
+          </Button>
+        ))}
       </div>
 
       {/* Proof. A recruiter who reads nothing else should still leave with a
@@ -104,7 +111,7 @@ export function Hero() {
           Left two columns at lg, for the same reason as availability. */}
       <ul
         style={step(4)}
-        className="hero-in relative z-10 flex flex-col sm:flex-row sm:flex-wrap sm:gap-x-8 sm:gap-y-4 lg:col-span-2 lg:col-start-1 lg:row-start-5 lg:mt-10 lg:self-start"
+        className="hero-in relative z-10 flex flex-col sm:flex-row sm:flex-wrap sm:gap-x-8 sm:gap-y-4 md:grid md:grid-cols-2 lg:col-span-2 lg:flex lg:col-start-1 lg:row-start-5 lg:mt-10 lg:self-start"
       >
         {site.proof.map((point) => (
           <li key={point.label} className="sm:max-w-[12rem] sm:flex-1">
@@ -143,9 +150,9 @@ export function Hero() {
       </div>
 
       {/* Capabilities */}
-      <div style={step(3)} className="hero-in relative z-10 lg:col-start-4 lg:row-span-2 lg:row-start-1 lg:self-start">
+      <div style={step(3)} className="hero-in relative z-10 md:col-span-2 lg:col-span-1 lg:col-start-4 lg:row-span-2 lg:row-start-1 lg:self-start">
         <p className="label">Capabilities</p>
-        <ul className="mt-3 space-y-1.5">
+        <ul className="mt-3 grid grid-cols-2 gap-x-6 gap-y-1.5 md:grid-cols-[auto_auto_auto] md:justify-between lg:grid-cols-1">
           {site.capabilities.map((capability) => (
             <li key={capability} className="text-sm leading-snug text-muted-foreground">
               {capability}

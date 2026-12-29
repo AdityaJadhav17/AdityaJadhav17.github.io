@@ -19,7 +19,7 @@ test.describe('copy email', () => {
     await expect(live).toHaveText('Copied')
     expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(EMAIL)
     await expect(live).toHaveText('', { timeout: 3000 })
-    await expect(page.getByRole('link', { name: 'Email', exact: true })).toHaveAttribute('href', `mailto:${EMAIL}`)
+    await expect(page.getByRole('link', { name: EMAIL, exact: true })).toHaveAttribute('href', `mailto:${EMAIL}`)
     await context.close()
   })
 
@@ -35,8 +35,8 @@ test.describe('copy email', () => {
   })
 })
 
-// "Copy email" is the same Button size as the Email/GitHub/LinkedIn buttons
-// below it: equal heights at a mouse width and on a touch phone.
+// "Copy email" is the same Button size as the GitHub/LinkedIn buttons
+// beside it: equal heights at a mouse width and on a touch phone.
 test('copy email is as tall as the contact buttons', async ({ page }, testInfo) => {
   test.skip(!['chromium', 'iphone'].includes(testInfo.project.name))
   if (testInfo.project.name === 'chromium') await page.setViewportSize({ width: 1440, height: 900 })
@@ -47,6 +47,6 @@ test('copy email is as tall as the contact buttons', async ({ page }, testInfo) 
       // innerText, not textContent: the copy button also holds its hidden "Copied" label.
       .map((el) => [(el as HTMLElement).innerText.trim(), el.getBoundingClientRect().height]),
   )
-  expect(heights.map(([name]) => name)).toEqual(['Copy email', 'Email', 'GitHub', 'LinkedIn'])
+  expect(heights.map(([name]) => name)).toEqual(['Copy email', 'GitHub', 'LinkedIn'])
   expect(new Set(heights.map(([, h]) => h)).size, JSON.stringify(heights)).toBe(1)
 })
