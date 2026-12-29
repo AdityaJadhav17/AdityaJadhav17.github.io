@@ -6,14 +6,15 @@ import { ProjectCard } from './ProjectCard'
 const byId = (id: string) => projects.find((p) => p.id === id)!
 
 describe('ProjectCard', () => {
-  it('shows title, context and outcome, with the metric in accent ink, semibold', () => {
+  it('shows title, context and outcome, with the metric semibold, not in accent', () => {
     const p = byId('sim2real')
     render(<ProjectCard project={p} />)
     expect(screen.getByRole('heading', { name: p.title })).toBeInTheDocument()
     expect(screen.getByText(p.context!)).toBeInTheDocument()
     const metric = screen.getByText(p.metric!)
-    expect(metric).toHaveClass('font-semibold', 'tabular-nums', 'text-accent-ink')
+    expect(metric).toHaveClass('font-semibold', 'tabular-nums')
     expect(metric).not.toHaveClass('font-mono')
+    expect(metric).not.toHaveClass('text-accent-ink')
     expect(metric.parentElement).toHaveTextContent(p.outcome)
   })
 

@@ -100,13 +100,11 @@ const isTest = (f: string) => /\.test\.tsx?$/.test(f)
 const src = walk(join(process.cwd(), 'src')).filter((f) => !isTest(f))
 
 describe('accent discipline', () => {
-  const METRIC_FILES = ['src/components/sections/Hero.tsx', 'src/components/ProjectCard.tsx']
-
-  it('accent-ink classes appear only in the metric components', () => {
+  it('accent-ink classes appear only on the hero stats', () => {
     const users = src
       .filter((f) => f.endsWith('.tsx') && /accent-ink/.test(readFileSync(f, 'utf8')))
       .map(rel)
-    expect(users.sort()).toEqual(METRIC_FILES.slice().sort())
+    expect(users).toEqual(['src/components/sections/Hero.tsx'])
   })
 
   it('accent-signal is never a text colour', () => {

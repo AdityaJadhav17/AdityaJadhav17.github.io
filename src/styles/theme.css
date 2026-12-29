@@ -7,7 +7,7 @@
   LIGHT theme                                    need
   foreground         #0C0A09   18.92 / 19.76 / 18.11   4.5:1
   muted-foreground   #57534E    7.30 /  7.63 /  6.99   4.5:1
-  accent-ink         #007373    5.43 /  5.68 /  5.20   4.5:1   (text: metrics only)
+  accent-ink         #007373    5.43 /  5.68 /  5.20   4.5:1   (text: hero stats only)
   destructive        #DC2626    4.62 /  4.83 /  n/a    4.5:1   (on background, card)
   card-foreground    #0C0A09   19.76 on card
   primary-foreground #FAFAF9   16.74 on primary #1C1917
@@ -33,8 +33,8 @@
 
   Accent is petrol (OKLCH hue about 195 degrees), at least 20 degrees from
   destructive (27 light / 22 dark), so a validation error never reads as a brand
-  accent. It does two jobs only: accent-ink colours metrics (hero stats, card
-  outcome metric); accent-signal colours non-text marks (focus ring, timeline
+  accent. It does two jobs only: accent-ink colours the four hero stats;
+  accent-signal colours non-text marks (focus ring, timeline
   progress, chart highlight). Links and the active nav item are foreground plus
   underline. In dark the two roles are the same value; in light signal is lighter
   than ink because a mark only needs 3:1.
@@ -157,7 +157,7 @@
 
 @utility label {
   font-family: var(--font-heading);
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
   font-weight: 600;
   color: var(--color-muted-foreground);
 }
@@ -349,25 +349,6 @@
   .tier-chart .ref-label { text-anchor: end; }
   .tier-chart .ref { stroke: var(--color-muted-foreground); stroke-dasharray: 4 3; }
   .tier-chart .axis { stroke: var(--color-input); stroke-width: 1.5px; }
-
-  /* Decorative dot grid behind the Contact section. Declared here rather than
-     inline because the dot colour has to resolve from a token, and theme.css
-     is the only place colour is allowed to be resolved. Masked radially so it
-     fades out instead of tiling to a hard edge against the section border. */
-  .dot-grid {
-    /* Mixed up from --color-muted-foreground rather than --color-border:
-       border sits only a few steps off the background in both themes, which
-       made the grid read as almost nothing. The mix keeps it tied to the
-       token ramp instead of hardcoding a value, and stays proportional when
-       the palette changes. */
-    background-image: radial-gradient(
-      color-mix(in oklch, var(--color-muted-foreground) 32%, transparent) 1.25px,
-      transparent 1.25px
-    );
-    background-size: 20px 20px;
-    -webkit-mask-image: radial-gradient(ellipse 72% 62% at 50% 45%, #000 0%, transparent 85%);
-    mask-image: radial-gradient(ellipse 72% 62% at 50% 45%, #000 0%, transparent 85%);
-  }
 
   /* A sideways-scrolling box (the project page results table on a phone).
      The shadow layers stay put at the box edges while the covers, painted in

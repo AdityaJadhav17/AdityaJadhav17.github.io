@@ -128,11 +128,11 @@ test('every control has a 44px touch target', async ({ page }, testInfo) => {
 })
 
 // B4: the primary CTA is in the first phone screen; proof labels do not
-// sprawl; the two profile buttons share a row.
+// sprawl; the two actions share a row.
 test.describe('hero on a phone', () => {
   test.use({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true })
 
-  test('résumé link is in the first screen, labels stay short, profiles share a row', async ({ page }, testInfo) => {
+  test('résumé link is in the first screen, labels stay short, actions share a row', async ({ page }, testInfo) => {
     test.skip(testInfo.project.name !== 'chromium', 'Chromium only')
     await page.goto('/')
     const cta = await page.getByRole('link', { name: /view résumé/i }).boundingBox()
@@ -152,8 +152,7 @@ test.describe('hero on a phone', () => {
     expect(tooTall).toEqual([])
 
     const gh = await page.locator('#home a[href*="github.com"]').boundingBox()
-    const li = await page.locator('#home a[href*="linkedin.com"]').boundingBox()
-    expect(gh!.y).toBe(li!.y)
+    expect(gh!.y).toBe(cta!.y)
   })
 })
 
