@@ -7,15 +7,9 @@
 // and highlights the company has approved, in approximately their given
 // wording. Do not add detail beyond that list.
 //
-// The UC San Diego highlights are the owner's own wording, supplied verbatim
-// in September 2026, and describe the scope of an ongoing role in present
-// tense rather than claiming finished work. Keep them verbatim. Note that the
-// SQL and REST lines track the job posting; he flagged some of that as work
-// still ahead of him, so do not restate them in the past tense anywhere.
-// 4 Dec 2026: he approved adding the two penetration-testing lines first,
-// in his resume wording (PR #64's PDF). Of the 17 plugin findings none was
-// fixed as of Oct 2026, so never say they were. He chose to keep the four
-// scope lines below them unchanged.
+// Work highlights match the owner's resume bullets (his call, 2026-12-29);
+// change both together. UC San Diego: never name an internal system, and of
+// the 17 plugin findings none was fixed as of Oct 2026, so never say they were.
 
 export type Experience = {
   // Anchor suffix: the entry renders as #experience-<id> (hero stats link to it).
@@ -42,10 +36,7 @@ export const experience: Experience[] = [
     highlights: [
       'Ran an authorized penetration test of an internal LLM web app with Burp Suite and Nmap, mapped to the OWASP Top 10 and MITRE ATT&CK, and reported 6 configuration and access control findings with remediation steps; 3 are now fixed',
       "Probed an AI assistant's Microsoft 365 email plugin in a local harness under authorized scope and sent its engineering owners 17 findings, mapped to MITRE ATLAS, with remediation recommendations under responsible disclosure",
-      "Support enterprise IT security and data-focused initiatives within UC San Diego's ITS organization",
-      'Develop and maintain Python-based scripts and SQL queries to analyze and validate enterprise security data across legacy and modern systems',
-      'Contribute to the design, testing, and documentation of REST-based application components for information security projects',
-      'Work within defined security scopes and confidentiality requirements while collaborating with engineers and administrators',
+      'Found access control and configuration management gaps by assessing the System Security Plan for a CUI enclave against NIST SP 800-171 and CMMC controls and mapping them to DFARS 252.204-7012 requirements',
     ],
   },
   {
@@ -56,9 +47,9 @@ export const experience: Experience[] = [
     start: 'Jun 2026',
     end: 'Sep 2026',
     highlights: [
-      'Built a Windows desktop application in Python/Qt for configuring and validating USB-connected hardware devices, replacing a legacy internal tool and a paid third-party subscription and cutting a 15 to 20 minute task to under 5 minutes',
-      'Implemented read/write and data-integrity logic against published industry specifications as the sole engineer on the project',
-      'Extended an existing internal software platform; contributed testing, validation, documentation, CI/CD, and an installer with auto-update that replaced manual downloads',
+      'Brought a 15 to 20 minute task down to under 5 minutes by replacing a legacy internal tool and a paid third-party subscription with a Python/Qt Windows application for configuring USB-connected hardware devices',
+      'Validated read/write and data-integrity logic against published industry specifications as the sole engineer, shipped it with tests and documentation, then added CI/CD and a self-updating installer that replaced manual downloads',
+      "Delivered the company's first customer-facing application, sharing most of its logic with the internal tool, covered by tests and documentation",
     ],
   },
   {
@@ -69,8 +60,8 @@ export const experience: Experience[] = [
     start: 'Jun 2025',
     end: 'Oct 2025',
     highlights: [
-      'Delivered and deployed a responsive business platform integrating CRM automation, scheduling, and customer management workflows, increasing client engagement by 25% and reducing manual operations by 40%',
-      'Created analytics dashboards and automated marketing pipelines to track user behavior and campaign performance, improving lead conversion rates by 20%',
+      "Cut manual operations 40% and raised client engagement 25% by rebuilding the client's business platform on GoHighLevel with CRM automation, scheduling and customer management workflows, plus custom JavaScript and CSS",
+      'Lifted lead conversion 20% by replacing ad hoc reporting with analytics dashboards and automated pipelines that track user behavior and campaign performance',
     ],
   },
   {

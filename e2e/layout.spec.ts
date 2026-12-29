@@ -36,9 +36,10 @@ for (const width of [390, 768, 1440]) {
 // Raised for the ninth project (TheraCheck, a fifth grid card and a third grid
 // row at 1440) from measured 7843 and 10888.
 // Raised for the two UC San Diego pen-test lines from measured 7971 and 11140.
+// Lowered when the five smaller projects became slim rows: measured 6407 and 9813.
 for (const [width, height, max] of [
-  [1440, 900, 8100],
-  [390, 844, 11300],
+  [1440, 900, 6550],
+  [390, 844, 9950],
 ] as const) {
   test(`page stays under ${max}px tall at ${width}px with details closed`, async ({ page }, testInfo) => {
     test.skip(testInfo.project.name !== 'chromium', 'Chromium only')
@@ -77,6 +78,8 @@ test('work controls have 44px touch targets', async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== 'iphone', 'iPhone only')
   await page.goto('/')
   await expectCoarsePointer(page)
+  // Rows keep their links inside a closed <details>; open them to probe those too.
+  await page.locator('#work details:has(summary h3)').evaluateAll((els) => els.forEach((el) => el.setAttribute('open', '')))
   const controls = page.locator('#work :is(a, button, summary)')
   const count = await controls.count()
   expect(count).toBeGreaterThan(0)
@@ -225,8 +228,8 @@ test('hero stats link to their sources', async ({ page }, testInfo) => {
   }
 })
 
-// B5: featured projects drop the card chrome; grid projects keep it.
-test('featured projects have no card chrome, grid projects do', async ({ page }, testInfo) => {
+// B5: featured projects drop the card chrome; the rest are ruled rows, not cards.
+test('featured projects have no card chrome, the rest are ruled rows', async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== 'chromium', 'Chromium only')
   await page.goto('/')
   const chrome = (id: string) =>
@@ -238,7 +241,11 @@ test('featured projects have no card chrome, grid projects do', async ({ page },
   const wt = await chrome('watchtower')
   expect(wt.shadow.replaceAll('rgba(0, 0, 0, 0) 0px 0px 0px 0px', '').replace(/[, ]/g, '') || 'none').toBe('none')
   expect({ border: wt.border, bg: wt.bg }).toEqual({ border: '0px', bg: 'rgba(0, 0, 0, 0)' })
-  expect((await chrome('sim2real')).border).toBe('1px')
+  const row = await page.locator('#project-sim2real').evaluate((el) => {
+    const s = getComputedStyle(el)
+    return [s.borderBottomWidth, s.borderLeftWidth, s.backgroundColor]
+  })
+  expect(row).toEqual(['1px', '0px', 'rgba(0, 0, 0, 0)'])
 })
 
 // From lg the dates sit in a left column, with the dot and rail between them
@@ -280,21 +287,21 @@ test('experience dates sit beside their content at 1440px', async ({ page }, tes
   ])
 })
 
-// On a phone all nine project cards share one treatment; featured cards keep
-// their bare layout only from md up.
+// On a phone the four featured cards share one treatment; they keep their bare
+// layout only from md up.
 test.describe('work cards on a phone', () => {
   test.use({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true })
 
   test('every card has the same border and background', async ({ page }, testInfo) => {
     test.skip(testInfo.project.name !== 'chromium', 'Chromium only')
     await page.goto('/')
-    const styles = await page.locator('#work article').evaluateAll((els) =>
+    const styles = await page.locator('#work article.rounded-xl').evaluateAll((els) =>
       els.map((el) => {
         const s = getComputedStyle(el)
         return [s.borderTopWidth, s.borderTopColor, s.backgroundColor, s.borderRadius].join(' | ')
       }),
     )
-    expect(styles).toHaveLength(9)
+    expect(styles).toHaveLength(4)
     expect(new Set(styles).size, styles.join(', ')).toBe(1)
     expect(styles[0]).not.toMatch(/^0px/)
   })

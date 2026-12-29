@@ -38,6 +38,8 @@ for (const viewport of [
     await page.goto('/')
     // Scroll through so lazy images load.
     await page.evaluate(async () => {
+      // The slim project rows hold their screenshots in a closed <details>.
+      document.querySelectorAll('#work details').forEach((d) => d.setAttribute('open', ''))
       for (let y = 0; y < document.body.scrollHeight; y += 400) {
         window.scrollTo(0, y)
         await new Promise((r) => setTimeout(r, 50))

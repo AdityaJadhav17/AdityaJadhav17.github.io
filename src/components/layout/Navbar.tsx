@@ -192,9 +192,10 @@ export function Navbar({ sectionIds, base = '' }: NavbarProps) {
         </nav>
 
         <div className="flex items-center gap-2">
-          <Button asChild variant="outline" className="hidden md:inline-flex">
+          {/* Under 360px it does not fit beside the name; the menu has it there. */}
+          <Button asChild variant="outline" className="max-[359px]:hidden">
             <a href={site.resumePage}>
-              <FileText aria-hidden="true" />
+              <FileText aria-hidden="true" className="hidden md:block" />
               Résumé
             </a>
           </Button>

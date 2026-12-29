@@ -2,41 +2,38 @@ import { certifications } from '@/content/certifications'
 import { site } from '@/content/site'
 import { Reveal } from '@/components/motion/Reveal'
 
-// Skills grouped for scanning. Extended 2026-10-06: each added item comes
-// from a project or role already on the page (C# and ASP.NET Core from
-// Stockroom, LangGraph and FastAPI from TravelAGNTCY, Supabase from
-// WatchTower, Playwright from WatchTower/Stockroom/Personal Tracker, Qt from
-// the Lumulus highlight). The owner reviews this list at PR.
+// Skills grouped for scanning. Matched to the owner's resumes on 2026-12-29.
 const SKILL_GROUPS: { group: string; items: string[] }[] = [
   {
     group: 'Languages',
-    items: ['Python', 'C++', 'Java', 'JavaScript', 'TypeScript', 'C#', 'SQL', 'Bash', 'HTML/CSS'],
+    items: ['Python', 'TypeScript', 'JavaScript', 'C++', 'Java', 'C#', 'SQL', 'Bash', 'HTML/CSS'],
   },
   {
     group: 'AI and ML',
-    items: ['PyTorch', 'TensorFlow', 'NumPy', 'OpenCV', 'YOLOv8', 'LangGraph'],
+    items: ['LLM evaluation', 'LLM security testing', 'LangGraph', 'Claude API', 'Gemini API', 'PyTorch', 'YOLOv8', 'OpenCV', 'Stable-Baselines3'],
   },
   {
     group: 'Web, backend and desktop',
-    items: ['React', 'Node.js', 'FastAPI', 'ASP.NET Core', 'Supabase', 'Qt'],
+    items: ['React', 'Next.js', 'Node.js', 'FastAPI', 'ASP.NET Core', 'PostgreSQL', 'Supabase', 'Prisma', 'Clerk', 'Qt'],
   },
-  { group: 'Security', items: ['Nmap', 'OWASP'] },
+  {
+    group: 'Security',
+    items: ['Burp Suite', 'Nmap', 'OWASP Top 10', 'MITRE ATT&CK', 'MITRE ATLAS', 'NIST SP 800-171', 'CMMC'],
+  },
   {
     group: 'Tools and cloud',
-    items: ['Git', 'Linux', 'Docker', 'AWS', 'Playwright'],
+    items: ['Git', 'GitHub Actions', 'Docker', 'AWS', 'Linux', 'Playwright', 'Jest', 'Vitest'],
   },
 ]
 
-// Rewritten 2026-10-06 from facts already on the page.
+// Says what the hero and Experience do not. Rewritten 2026-12-29 from facts on
+// the project pages.
 const ABOUT_PARAGRAPH =
-  "I'm a computer science student at UC San Diego, graduating in June 2027. I like building a " +
-  'system and then hunting for the input that breaks it. On Talk-to-Robot, a CSE 190 team ' +
-  'project, we watched end-to-end success fall from 98% to 50% while the controller held up, ' +
-  "which put the failures in the language model's grounding. At Lumulus Technologies I was the " +
-  'sole engineer on a Windows desktop application that cut a 15 to 20 minute task to under 5 ' +
-  "minutes. Before UC San Diego I founded Irvine Valley College's first AI club, which grew " +
-  'past 150 members, and led workshops on penetration testing and network defense for its ' +
-  'cybersecurity club.'
+  "I'm a computer science student at UC San Diego, and I like building a system and then " +
+  'hunting for the input that breaks it. On Talk-to-Robot, that hunt ended at the language ' +
+  "model's grounding, while the robot's controller held up. On WatchTower it led back to my " +
+  'own code: after the course ended I found three access-control holes I had written, and ' +
+  'closed them. My security job at UC San Diego puts the same habit to work on AI tools.'
 
 // About: one condensed paragraph (was three), skills as font-mono tags
 // matching ProjectCard's stack-tag treatment, and education pulled from
