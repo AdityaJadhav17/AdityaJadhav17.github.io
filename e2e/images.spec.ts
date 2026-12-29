@@ -22,6 +22,8 @@ async function load(browser: Browser, options: Options, colorScheme: 'light' | '
   const page = await context.newPage()
   await page.goto('/')
   await page.evaluate(async () => {
+    // The slim project rows hold their screenshots in a closed <details>.
+    document.querySelectorAll('#work details').forEach((d) => d.setAttribute('open', ''))
     for (let y = 0; y < document.body.scrollHeight; y += 300) {
       window.scrollTo(0, y)
       await new Promise((r) => setTimeout(r, 50))
@@ -47,7 +49,7 @@ for (const { name, ...options } of contexts) {
     const light = await load(browser, options, 'light')
     const dark = await load(browser, options, 'dark')
     console.table(light)
-    expect(light.length).toBeGreaterThanOrEqual(4) // portrait + featured screenshots (grid posters are hidden below md)
+    expect(light.length).toBeGreaterThanOrEqual(4) // portrait + featured screenshots
     expect(dark.map((r) => r.src)).toEqual(light.map((r) => r.src))
     for (const rows of [light, dark]) {
       expect(rows.filter((r) => r.chosen > 1.5 * r.shown * r.dpr + 1)).toEqual([])
@@ -61,7 +63,7 @@ for (const { name, ...options } of contexts) {
 // image is not on the list and fails. Closing an item means adding larger
 // widths from a new capture and deleting its line.
 const SOURCE_LIMITED: Record<string, string> = {
-  stockroom: 'awaiting ≥1280 px owner capture', // 920 px master; a grid card at 1440 @2 wants 925
+  stockroom: 'awaiting ≥1280 px owner capture', // 920 px master; an open row at 1440 @2 wants 895
   'personal-tracker': 'awaiting ≥1280 px owner capture', // 1200 px master, 840 px crop
   sim2real: 'awaiting larger original', // 560 px
 }

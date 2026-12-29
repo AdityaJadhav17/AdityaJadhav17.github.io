@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import { render, screen, within } from '@testing-library/react'
 import { projects } from '@/content/projects'
-import { ProjectCard } from './ProjectCard'
+import { ProjectCard, ProjectRow } from './ProjectCard'
 
 const byId = (id: string) => projects.find((p) => p.id === id)!
 
@@ -33,7 +33,7 @@ describe('ProjectCard', () => {
 
   it('marks exactly the award projects as hackathon wins', () => {
     projects.forEach((p) => {
-      const { unmount } = render(<ProjectCard project={p} />)
+      const { unmount } = render(p.featured ? <ProjectCard project={p} /> : <ProjectRow project={p} />)
       expect(screen.queryAllByText('Hackathon winner'), p.id).toHaveLength(p.award ? 1 : 0)
       unmount()
     })
@@ -48,7 +48,7 @@ describe('ProjectCard', () => {
 
   it('renders one image per project, dimmed in dark theme when its screenshot is light', () => {
     const p = byId('stockroom')
-    render(<ProjectCard project={p} layout="wide" />)
+    render(<ProjectCard project={p} />)
     expect(screen.getAllByRole('img')).toHaveLength(1)
     const img = screen.getByAltText(p.image!.alt)
     expect(img).toHaveAttribute('loading', 'lazy')
@@ -75,6 +75,20 @@ describe('ProjectCard', () => {
     unmount()
     render(<ProjectCard project={p} />)
     expect(screen.queryByRole('link', { name: /case study/i })).toBeNull()
+  })
+
+  it('keeps a row closed, with its name and result showing and everything else inside', () => {
+    const p = byId('bayt-qareeb')
+    const { container } = render(<ProjectRow project={p} pageHref="/projects/bayt-qareeb/" />)
+    const details = container.querySelector('details')!
+    expect(details).not.toHaveAttribute('open')
+    const summary = details.querySelector('summary')!
+    expect(summary).toHaveTextContent(p.title)
+    expect(summary).toHaveTextContent(p.outcome)
+    expect(summary.querySelector('a')).toBeNull() // a link inside a summary is not reachable
+    expect(details.querySelector('a[href="/projects/bayt-qareeb/"]')).not.toBeNull()
+    for (const text of [p.problem, p.contribution, p.result!]) expect(details).toHaveTextContent(text)
+    expect(details.querySelector('img')).toHaveAttribute('loading', 'lazy')
   })
 
   it('shows no +N item when the stack fits', () => {

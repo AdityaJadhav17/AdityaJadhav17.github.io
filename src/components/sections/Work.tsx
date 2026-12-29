@@ -1,16 +1,15 @@
 import { projects } from '@/content/projects'
-import { ProjectCard } from '@/components/ProjectCard'
+import { ProjectCard, ProjectRow } from '@/components/ProjectCard'
 import { Reveal } from '@/components/motion/Reveal'
 import { pagePath, publishedSlugs } from '@/lib/pages'
 
 const pageHref = (slug: string) => (publishedSlugs.includes(slug) ? pagePath(slug) : undefined)
 
-// Featured projects (the four `featured: true` projects, in array order) render full width,
-// one per row; the rest render in a two-column grid. Same collapsed ProjectCard
-// throughout (outcome line, tags, links; the full story is behind a <details>),
-// so only the container width differs and the page stays short.
+// The four `featured: true` projects render full width, one card per row in
+// array order; the rest are slim rows that open in place, so the page stays
+// short while every project name and result stays visible.
 //
-// Each card is its own Reveal.Item so the grid arrives as a sequence rather
+// Each project is its own Reveal.Item so they arrive as a sequence rather
 // than as one slab. Stack tags inside a card are deliberately not staggered:
 // at five per card that reads as a loading state, not as choreography.
 export function Work() {
@@ -27,15 +26,15 @@ export function Work() {
         <div className="mt-8 flex flex-col gap-10 md:mt-12 md:gap-12">
           {featured.map((project) => (
             <Reveal.Item key={project.id}>
-              <ProjectCard project={project} layout="wide" pageHref={pageHref(project.slug)} />
+              <ProjectCard project={project} pageHref={pageHref(project.slug)} />
             </Reveal.Item>
           ))}
         </div>
 
-        <div className="mt-10 grid gap-6 sm:grid-cols-2 md:mt-12">
+        <div className="mt-12 border-t border-border md:mt-16">
           {rest.map((project) => (
-            <Reveal.Item key={project.id} className="flex">
-              <ProjectCard project={project} className="flex-1" pageHref={pageHref(project.slug)} />
+            <Reveal.Item key={project.id}>
+              <ProjectRow project={project} pageHref={pageHref(project.slug)} />
             </Reveal.Item>
           ))}
         </div>
